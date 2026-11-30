@@ -1,7 +1,7 @@
 ---
 name: "lodestack-memory"
 description: "Durable project memory - the LodeStack Memory contract. lode/ structure (lode-map, summary, terminology, practices, quirks-and-gotchas, adr/, tasks/, plan/, architecture/, tmp/), the ADR spec (octet slots, status machine, sibling Verification section, TASKLIST bound), Plan and backlog formats and exploration lane. Load when starting projects, making architecture decisions, onboarding a codebase, or whenever a repo has lode/. Ships AGENTS.template.md."
-version: "2.0.1"
+version: "2.1.1"
 author: "Damian Zaręba"
 license: "MIT"
 constitution: "753997cbaf01e79114bc2c58f687225cfc52ff7c"
@@ -81,7 +81,8 @@ bind, the practice entry carries the why). Only binding
 practices get a twin; a practice changes only together with its
 order twin, in one commit.
 
-Rules for every file: one topic per file; under 250 lines; link to
+Rules for every file: one topic per file; at most 250 lines, except
+`lode/lode-map.md`, which is exempt only from the line cap; link to
 code by path plus symbol name (`path/file.ext` + `symbol` - never a
 line number: lines rot, symbols are the stable anchor); link between
 files; current state only
@@ -202,7 +203,18 @@ approaches tried, blockers, next steps.
   until the install lands
 - "What is open in the backlog?" -> run `lodectl backlog`
   (gitlab.com/r3xxar/lodectl); install first when missing, as above
-- "Create ADR for X" -> the ADR spec above
+- "Create ADR for X" -> run `lodectl adr new -title "X"`, then write
+  substance per the ADR spec above
+- "Create PLAN for X" -> run `lodectl plan new -title "X"`, then write
+  substance per the Plan section
+- "Create TASKLIST for ADR-X" -> run `lodectl task new <adr-id>`,
+  then replace the seeded steps with the real work
+- lodectl missing -> offer installation first; only when the
+  developer declines, scaffold verbatim per [Reference.md](Reference.md)
+- the command is rejected as unknown (old binary) -> offer the
+  `@latest` upgrade first; when the developer declines or the command
+  stays unknown, scaffold verbatim per [Reference.md](Reference.md)
+- either manual path keeps every spec above binding
 - "Check lode" -> run `lodectl check`
   (gitlab.com/r3xxar/lodectl) - it gates the lode structure and
   hygiene suite, incl. mermaid-missing and mermaid-syntax-error among
