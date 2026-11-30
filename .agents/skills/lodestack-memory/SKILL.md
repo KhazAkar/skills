@@ -81,7 +81,8 @@ bind, the practice entry carries the why). Only binding
 practices get a twin; a practice changes only together with its
 order twin, in one commit.
 
-Rules for every file: one topic per file; under 250 lines; link to
+Rules for every file: one topic per file; at most 250 lines, except
+`lode/lode-map.md`, which is exempt only from the line cap; link to
 code by path plus symbol name (`path/file.ext` + `symbol` - never a
 line number: lines rot, symbols are the stable anchor); link between
 files; current state only
