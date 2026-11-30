@@ -202,14 +202,16 @@ approaches tried, blockers, next steps.
   until the install lands
 - "What is open in the backlog?" -> run `lodectl backlog`
   (gitlab.com/r3xxar/lodectl); install first when missing, as above
-- "Create ADR for X" -> run `lodectl adr new`, then write substance
-  per the ADR spec above
-- "Create PLAN for X" -> run `lodectl plan new`, then write substance
-  per the Plan section
+- "Create ADR for X" -> run `lodectl adr new -title "X"`, then write
+  substance per the ADR spec above
+- "Create PLAN for X" -> run `lodectl plan new -title "X"`, then write
+  substance per the Plan section
 - "Create TASKLIST for ADR-X" -> run `lodectl task new <adr-id>`,
   then replace the seeded steps with the real work
-- User declines the lodectl install -> scaffold verbatim per
-  [Reference.md](Reference.md); every spec above stays binding
+- lodectl missing, install declined, or the command rejected as
+  unknown (old binary - offer the `@latest` upgrade first) ->
+  scaffold verbatim per [Reference.md](Reference.md); every spec
+  above stays binding
 - "Check lode" -> run `lodectl check`
   (gitlab.com/r3xxar/lodectl) - it gates the lode structure and
   hygiene suite, incl. mermaid-missing and mermaid-syntax-error among
