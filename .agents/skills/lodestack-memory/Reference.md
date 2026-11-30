@@ -59,6 +59,108 @@ never their content; judge every option including the recommended
 one; delegation is a scope-bound pre-approval recorded as one gate
 decision.
 
+## Scaffold templates (no-install fallback)
+
+When lodectl is missing and the user declines the install, scaffold
+the files byte-identically to what the tool would write. The
+templates below are verbatim copies of lodectl's embedded assets.
+Provenance (sync pointers - fetch only to check staleness, never as
+the primary mechanism):
+
+- https://gitlab.com/r3xxar/lodectl/-/raw/main/assets/adr.md
+- https://gitlab.com/r3xxar/lodectl/-/raw/main/assets/plan.md
+- https://gitlab.com/r3xxar/lodectl/-/raw/main/assets/tasklist.md
+
+Procedure per file:
+
+1. Pick the name. ADR/PLAN: `<prefix>-<YYYY-MM-DD>-<seq>.md` in the
+   target directory - seq is zero-padded max-plus-one per day and
+   per prefix (PLAN and BL sequences are independent even in the
+   shared `lode/plan/`). TASKLIST: `TASKLIST-<adr-id>.md`; the name
+   is fully derived from the bound ADR, which must exist. Never
+   overwrite an existing file.
+2. Compose: `# <name minus .md> - <title>`, one blank line, then
+   the verbatim template body. TASKLIST mirrors the decision name
+   from the bound ADR's own H1 instead of a free title.
+3. Write into `lode/adr/`, `lode/plan/` or `lode/tasks/`.
+4. ADR/PLAN only: insert the index line into `lode/lode-map.md`
+   under `## ADRs` / `## Plans` (append the section at end of file
+   when missing): `- [<name>](adr/<name>.md) - <title>` /
+   `- [<name>](plan/<name>.md) - <title>`. TASKLISTs are not model
+   files - no index line.
+
+### ADR template body
+
+````text
+**Status**: Proposed
+
+## What
+
+<feature or fix, including the actor pain or context that motivates it>
+
+## When
+
+<Now or Backlog, with the reason>
+
+## Model
+
+```mermaid
+flowchart LR
+    a["<element>"] --> b["<element>"]
+```
+
+## Specification
+
+- <the whole description of the feature, written as an executable
+  specification; touched areas belong here>
+
+## Verification
+
+- GIVEN <context>, WHEN <action>, THEN <assertion>.
+
+## Pick
+
+- <the chosen technology or approach, with the reason the developer
+  owns>
+
+## Drop
+
+- <a rejected option, with the rejection reason the developer owns>
+````
+
+### PLAN template body
+
+````text
+**Status**: Open
+
+<one paragraph: what the plan builds, and why now>
+
+## Phases
+
+- [ ] 1. <phase title> - <what the phase builds>
+- [ ] 2. <phase title> - <what the phase builds>
+
+## Model
+
+```mermaid
+flowchart LR
+    p1["<phase 1>"] --> p2["<phase 2>"]
+```
+````
+
+### TASKLIST template body
+
+````text
+**Status**: Open
+
+Work steps for the bound ADR, in order:
+
+- [ ] 1. Judge the ADR; set Status + Pick/Drop
+- [ ] 2. <next step>
+- [ ] 3. VERIFY: run the repository verification gate
+  (lode/practices.md)
+````
+
 ## v1 -> v2 lode schema migration
 
 For projects on the old (`lode-programming`) layout - pure renames
