@@ -61,7 +61,8 @@ decision.
 
 ## Scaffold templates (no-install fallback)
 
-When lodectl is missing and the user declines the install, scaffold
+When the developer declines a lodectl install or upgrade offer, or
+the upgraded binary still lacks the needed command, scaffold
 the files byte-identically to what the tool would write. The
 templates below are verbatim copies of lodectl's embedded assets.
 Provenance (sync pointers - fetch only to check staleness, never as

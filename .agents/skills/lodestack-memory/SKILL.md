@@ -209,10 +209,12 @@ approaches tried, blockers, next steps.
   substance per the Plan section
 - "Create TASKLIST for ADR-X" -> run `lodectl task new <adr-id>`,
   then replace the seeded steps with the real work
-- lodectl missing, install declined, or the command rejected as
-  unknown (old binary - offer the `@latest` upgrade first) ->
-  scaffold verbatim per [Reference.md](Reference.md); every spec
-  above stays binding
+- lodectl missing -> offer installation first; only when the
+  developer declines, scaffold verbatim per [Reference.md](Reference.md)
+- the command is rejected as unknown (old binary) -> offer the
+  `@latest` upgrade first; when the developer declines or the command
+  stays unknown, scaffold verbatim per [Reference.md](Reference.md)
+- either manual path keeps every spec above binding
 - "Check lode" -> run `lodectl check`
   (gitlab.com/r3xxar/lodectl) - it gates the lode structure and
   hygiene suite, incl. mermaid-missing and mermaid-syntax-error among
