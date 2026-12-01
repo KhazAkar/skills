@@ -66,6 +66,11 @@ fallback, naming the trigger in the report.
   `Assisted-By: [agent name] <email>` (example:
   `Assisted-By: Mistral Vibe <vibe@mistral.ai>`)
   Never Co-Authored-By.
+- Every agent-authored merge request note (review, comment,
+  reply) opens with a visible agent label and ends with the same
+  `Assisted-By` trailer as commits. A note without the label and
+  trailer is human-authored by definition; the agent never posts
+  unmarked.
 - Commit titles follow conventional-commit style:
   `type(scope): summary` with types `feat`, `fix`, `docs`,
   `chore`, `refactor`, `test`; the body carries the why.
@@ -74,6 +79,10 @@ fallback, naming the trigger in the report.
 - Git: read-only commands are free (log, diff, show, search). Side
   effects - commits, pushes, PRs, issues, and any authored message -
   need the developer's explicit approval per action.
+- Changes land through a merge request by default; push to the
+  default branch only on the developer's explicit override. Every
+  merge states at least one verdict on a reviewer finding, even
+  when the verdict is agreement.
 
 ## Gates
 
