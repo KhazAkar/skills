@@ -5,6 +5,7 @@ license: "MIT"
 metadata:
   version: "1.0.2"
   author: "Damian Zaręba"
+  tags: "lodestack, test-standards, executable-specification, safety-critical, amdd"
   constitution: "a7033902800284dbfb8857af74558765243fb85b"
 ---
 

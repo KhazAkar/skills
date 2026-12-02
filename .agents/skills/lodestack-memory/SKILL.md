@@ -5,6 +5,7 @@ license: "MIT"
 metadata:
   version: "2.2.0"
   author: "Damian Zaręba"
+  tags: "lodestack, memory, lode, adr, project-memory, knowledge-management"
   constitution: "753997cbaf01e79114bc2c58f687225cfc52ff7c"
 ---
 

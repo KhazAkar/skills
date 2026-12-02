@@ -5,6 +5,7 @@ license: "MIT"
 metadata:
   version: "1.0.4"
   author: "Damian Zaręba"
+  tags: "lodestack, code-standards, misra, tigerstyle, safety-critical"
   constitution: "a7033902800284dbfb8857af74558765243fb85b"
 ---
 

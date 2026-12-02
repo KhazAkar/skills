@@ -5,6 +5,7 @@ license: "MIT"
 metadata:
   version: "1.1.1"
   author: "Damian Zaręba"
+  tags: "lodestack, edit, code-review, edit-discipline, tree-sitter"
   constitution: "a7033902800284dbfb8857af74558765243fb85b"
 ---
 

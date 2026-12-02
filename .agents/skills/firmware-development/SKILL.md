@@ -5,6 +5,7 @@ license: "MIT"
 metadata:
   version: "1.3.2"
   author: "Damian Zaręba"
+  tags: "firmware, embedded, c, cpp, rust, hardware, documentation, lode"
 ---
 
 # Skill: firmware-development

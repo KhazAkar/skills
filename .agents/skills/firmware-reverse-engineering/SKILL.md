@@ -5,6 +5,7 @@ license: "MIT"
 metadata:
   version: "1.9.2"
   author: "Damian Zaręba"
+  tags: "firmware, reverse-engineering, embedded, hardware, documentation, lode"
 ---
 
 # Skill: firmware-reverse-engineering
