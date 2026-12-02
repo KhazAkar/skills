@@ -167,8 +167,7 @@ Output: `lode/testing
 .md` — how to run each level, what it covers, what it
 cannot cover.
 
-See **[reference/testing.md](re
-ference/testing.md)** for the HAL seam pattern
+See **[reference/testing.md](reference/testing.md)** for the HAL seam pattern
 in C, C++ and Rust, host test frameworks, QEMU/Renode invocation, and the
 on-target smoke test.
 
