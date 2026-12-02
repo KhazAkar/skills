@@ -42,7 +42,8 @@ One skill per folder under `.agents/skills/`:
 
 The v1 skills (code-edit, code-standards, test-standards,
 lode-programming) moved to [retired/](retired/README.md) on
-2026-11-20, superseded by the v2 contracts. Content is kept verbatim
+2026-11-20, superseded by the v2 contracts. Content is kept v
+erbatim
 for history.
 
 ## Conventions
@@ -51,9 +52,10 @@ for history.
 - Commits: conventional titles; a change commit, then a bump commit.
 - Headings in every SKILL.md use sentence case ("When to load",
   "Commands (natural language)").
-- The `constitution:` frontmatter hash is the constitution commit the
-  skill was assembled from; it differs per skill by assembly date.
-  Reference.md files cite the assembly digest commit instead.
+- The `constitution:` frontmatter hash is the constitution snapshot the
+  skill conforms to (snapshot doctrine): every skill points at the latest
+  commit touching constitution/LodeStack.md, gated by check_skills.py.
+  Reference.md 'consumed during assembly' hashes are historical provenance.
 - Mirrors: this repo is the single source for skill content. The
   Mistral Skills registry is a push-only mirror, never edited
   directly. The Devin org installs content snapshots of the repo
