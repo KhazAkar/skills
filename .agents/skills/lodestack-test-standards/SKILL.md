@@ -24,7 +24,7 @@ intent; the test makes it checkable; the code satisfies both.
 Sibling contracts: **lodestack-memory** owns the ADR whose
 Verification block a test derives from; **lodestack-edit** runs
 VERIFY's TEST box; **lodestack-code-standards** owns the rules that
-`gate: test` points at. Link, do not restate.
+`gate: test` points at. Sibling contracts are linked, never restated.
 
 ## The derivation
 
@@ -40,7 +40,8 @@ VERIFY's TEST box; **lodestack-code-standards** owns the rules that
   commit - a specification update is part of the change, not a
   follow-up task.
 
-## Levels
+##
+ Levels
 
 - **System/integration level by default.** Tests exercise the
   contract across real boundaries - the code plus its actual
@@ -81,7 +82,8 @@ failure do to everything else? Cover the categories that fit:
 - **External impact** - what a failure writes, sends or leaves
   behind outside the component
 
-A test suite that only proves the happy path proves the code ran
+A test suite that only proves the happy
+ path proves the code ran
 once, not that it holds.
 
 ## Sources
