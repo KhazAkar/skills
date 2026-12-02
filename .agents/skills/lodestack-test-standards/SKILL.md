@@ -4,7 +4,7 @@ description: "The LodeStack Test Standards contract - tests are executable speci
 version: "1.0.2"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "a7033902800284dbfb8857af74558765243fb85b"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - lodestack
   - test-standards
@@ -37,7 +37,8 @@ VERIFY's TEST box; **lodestack-code-standards** owns the rules that
   application point - bounded-loop breach, assertion on bad input.
   No shotgun parametrization that hides which rule failed.
 - **Tests change with the code they specify.** Same Edit cycle, same
-  commit - a specification update is part of the change, not a
+  commit - a specification update is part of the change, not
+ a
   follow-up task.
 
 ##
@@ -82,7 +83,8 @@ failure do to everything else? Cover the categories that fit:
 - **External impact** - what a failure writes, sends or leaves
   behind outside the component
 
-A test suite that only proves the happy
+A test suite t
+hat only proves the happy
  path proves the code ran
 once, not that it holds.
 
