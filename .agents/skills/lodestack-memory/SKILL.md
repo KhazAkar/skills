@@ -226,5 +226,5 @@ first, with developer approval (the LODE gate in lodestack-edit
 VERIFY.f).
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `753997cb`.
+Constitution: `constitution/LodeStack.md` at `e844a4ce`.
 Context and mappings: [Reference.md](Reference.md).
