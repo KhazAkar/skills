@@ -1,16 +1,10 @@
 ---
 name: "firmware-reverse-engineering"
 description: "Use this skill for firmware reverse-engineering work: inventory available hardware tools first, dump and back up target firmware before anything else, research datasheets/erratas (PDFs converted to markdown) to understand the hardware, and record it in lode/ as a specialized path on the lodestack-memory backbone."
-version: "1.9.2"
-author: "Damian Zaręba"
 license: "MIT"
-tags:
-  - firmware
-  - reverse-engineering
-  - embedded
-  - hardware
-  - documentation
-  - lode
+metadata:
+  version: "1.9.2"
+  author: "Damian Zaręba"
 ---
 
 # Skill: firmware-reverse-engineering
