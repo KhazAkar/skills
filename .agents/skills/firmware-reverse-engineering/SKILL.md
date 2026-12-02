@@ -4,6 +4,7 @@ description: "Use this skill for firmware reverse-engineering work: inventory av
 version: "1.9.2"
 author: "Damian Zaręba"
 license: "MIT"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - firmware
   - reverse-engineering
@@ -43,6 +44,7 @@ names (see *Lode files* below).
 - Onboarding a new target into an existing reversing effort
 
 ## Shared references
+
 
 Shared content lives in `../shared/` and is used by
 firmware-development too. Link to it, never copy it.
@@ -86,7 +88,8 @@ dump/verify commands, the lowest-invasive-path selection, and the SHA-256
 checksum step.
 
 ### 2. Research the hardware (datasheets & erratas)
-Firmware only makes sense in the context of its silicon. For each part on the
+Firmware
+ only makes sense in the context of its silicon. For each part on the
 board, identify it from markings, find the datasheet **and errata** from the
 vendor, convert the PDFs to greppable markdown, then grep around for registers,
 addresses, and errata notes. Build a register/address map from the datasheet
@@ -123,7 +126,8 @@ See **[reference/static-analysis.md](reference/static-analysis.md)** for
 analyzer flow.
 
 ### 5. Interact with the device (dynamic)
-Static analysis tells you what the firmware *can* do; dynamic observation tells
+Static analysis tells you what the firmwa
+re *can* do; dynamic observation tells
 you what it *does*. Always run dynamic steps against the backed-up image or a
 spare chip; never mutate the only good copy. Drive the core over JTAG/SWD with
 `openocd`, capture a UART console for the cheapest live signal, attach `gdb` to
@@ -158,7 +162,8 @@ ent the voltage used.
 - **Don't trust markings** as the sole identifier; cross-check package, pinout,
   and at least one datasheet register against the binary.
 - **Errata change behavior.** Always read the errata, not just the datasheet.
-- **Tools gate methods.** Don't plan a read/analysis method you lack the
+- **Tools gate methods.** Don't plan a read/analysis method you lack
+ the
   hardware to perform; fall back to a non-invasive path or source the tool.
 
 ## Datasheet/Errata Research Loop
