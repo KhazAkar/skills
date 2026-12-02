@@ -4,6 +4,7 @@ description: "Use this skill for embedded firmware development in C, C++ or Rust
 version: "1.3.2"
 author: "Damian Zaręba"
 license: "MIT"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - firmware
   - embedded
@@ -41,6 +42,7 @@ The four pillars, in strict order:
    script and flags owned in-repo, warnings as errors, size reported on every
    build.
 3. **Test before you flash.** Logic is tested on the host (TDD), then i
+
 n an
    emulator, then on the target — in that order. Flashing is the last, not the
    first, way to find out whether code works.
@@ -80,7 +82,8 @@ analyzer, oscilloscope, other) and record the answers in
 `lode/toolchain.md` (checklist: [../shared/hardware-inventory.md](../shared/hardware-inventory.md)).
 For development additionally record:For development additionally record:
 
-- **Target board** — eval kit / dev board / custom PCB, revision, and whether
+- **Target board** — eval kit / dev board / custom PCB, revision, and whet
+her
   it ships with firmware that must be backed up first.
 - **Power** — bench supply or USB-only,
  current-limit available or not
@@ -121,7 +124,8 @@ datasheet citation.
 The build must be reproducible by a human with no AI and no IDE: a pinned
 toolchain, a single documented build command, the linker script and all flags
 in the repository, `-Werror` (or `#![deny(warnings)]` in CI) and a size
-report on every build. Decide language and build system per project and write
+report on every build. Decide lan
+guage and build system per project and write
 the ADR *before* creating the build files:
 
 - **C** — 
@@ -159,7 +163,8 @@ Order of test environments, cheapest first:
 4. **Hardware-in-the-loop** — only when the Phase 0 inventory has the tool
    (logic analyzer, scope, bench supply) to observe the result.
 
-Output: `lode/testing.md` — how to run each level, what it covers, what it
+Output: `lode/testing
+.md` — how to run each level, what it covers, what it
 cannot cover.
 
 See **[reference/testing.md](re
@@ -198,7 +203,8 @@ name matches), each fed by the phase noted:
 - `testing.md` — test levels and how to run them (Phase 3).
 - `recovery.md` — how to unbrick this exact board (Phase 4).
 - `clock-tree.md` — oscillator sources, PLL settings, bus clocks, and the
-  order they must be brought up in (only if the project configures clocks
+  order they must be
+ brought up in (only if the project configures clocks
   itself; YAGNI otherwise).
 
 Decisions that get an ADR when taken: language, build system, SDK vs bare
@@ -236,7 +242,8 @@ tracing and coverage evidence are deliverables; record the target level
 (ASIL/SIL/Class) in an ADR.
 
 See **[reference/safety-and-misra.md](reference/safety-and-misra.md)** for the
-analyzer setup, the deviation ADR shape, the rules that bite embedded code
+analyzer setup, the deviation ADR shape, the rules that bite
+ embedded code
 most, and the Rust equivalents.
 
 ## RTOS Decision
@@ -275,7 +282,8 @@ in `lode/build.md`.
 - *"Create ADR for <decision>"* → per the lodestack-memory ADR spec.
 
 ## Dependencies
-- **lodestack-memory** — the backbone: `lode/` structure, ADRs, update
+- **lodestack-memory** — the backbone: `lode/` structure, ADRs, upda
+te
   cadence. Loaded in Phase 0.
 - **lodestack-edit** — the surgical edit contract for every code change:
   drivers, HAL, tests and build files alike.
