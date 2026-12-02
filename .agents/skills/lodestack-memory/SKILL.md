@@ -4,7 +4,7 @@ description: "Durable project memory - the LodeStack Memory contract. lode/ stru
 version: "2.2.0"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "753997cbaf01e79114bc2c58f687225cfc52ff7c"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - lodestack
   - memory
@@ -43,7 +43,8 @@ enforcement file ships here as
 
 ## Session start
 1. Read `lode/lode-map.md`, `lode/summary.md`, `lode/terminology.md`
-   before exploring the codeb
+   before exploring the cod
+eb
 ase. The lode-map is the index.
 2. Show domain knowledge briefly before the first request.
 3. If a project has no `lode/`, work normally; when it would benefit,
@@ -83,7 +84,8 @@ order twin, in one commit.
 
 Rules for every file: one topic per file; at most 250 lines, except
 `lode/lode-map.md`, which is exempt only from the line cap; link to
-code by path plus symbol name (`path/file.ext` + `symbol` - never a
+code by path plus symbol name (`path/file.ext` + `symbol` - n
+ever a
 line num
 ber: lines rot, symbols are the stable anchor); link between
 files; current state only
@@ -131,7 +133,8 @@ below follow in this exact order.
    Specification: testable assertions (given X, when Y, then Z).
    The ADR->test derivation must be mechanical.
 7. **Pick** - technologies to use. The agent proposes a researched
-   list with reasoning; the developer picks and owns the 
+   list with reasoning; the developer pic
+ks and owns the 
 reason.
    When the wildcard trigger fires, the proposal list carries
    exactly one marked least-obvious option, reasoned like any
@@ -174,7 +177,8 @@ it lives in the ADR or `lode/tmp/`.
 - `PLAN-<YYYY-MM-DD>-<seq>.md` for plans; `BL-<YYYY-MM-DD>-<seq>.md`
   for feature-sized backlog items.
 - Contents: a phase to-do list with a one-line title per phase; a
-  high-level description of what each phase bui
+  high-level description of wh
+at each phase bui
 lds; a high-level
   mermaid model of elements, connections and dependencies between
   phases.
@@ -210,6 +214,7 @@ approaches tried, blockers, next steps.
 | "Check lode" | `lodectl check` (gates lode structure and hygiene, incl. mermaid-missing and mermaid-syntax-error) | offer install first; `N/A` only in repos without `lode/` |
 | "How do I use lodectl?" | `lodectl help`, `lodectl <command> --help`, `lodectl man`, `lodectl recipes` | n/a |
 | "Run OSMM assessment" | dated pass table into `lode/osmm.md` | n/a |
+
 | "Handover" | write `lode/tmp/handover-<date>.md` | n/a |
 
 An unknown command on an old binary means: offer the `@latest` upgrade
