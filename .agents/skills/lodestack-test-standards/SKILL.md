@@ -89,7 +89,7 @@ hat only proves the happy
 once, not that it holds.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `a7033902`.
+Constitution: `constitution/LodeStack.md` at `e844a4ce`.
 Context: [Reference.md](Reference.md). v1 `test-standards` ported
 per the per-rule review; additions: one-test-per-rule, ADR
 Verification-block derivation.
