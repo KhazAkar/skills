@@ -4,7 +4,7 @@ description: "The LodeStack Edit contract - the code-editing cycle for every cod
 version: "1.1.1"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "a7033902800284dbfb8857af74558765243fb85b"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - lodestack
   - edit
@@ -48,7 +48,8 @@ big - split it.
 
 ### 3. ANALYZE
 List every dependent of the edit sites: callers, bindings,
-signals/events, UI wiring, config, build 
+signals/events, U
+I wiring, config, build 
 files, resources, docs,
 packaging. The agent marks each element **ACCEPT** or **REJECT** with
 a short reason - first is agent. Present the status as a table; the
@@ -92,7 +93,8 @@ offers to set it up - a gate that cannot run is recorded, never
 silently absent.
 
 - a. **LINT**
-- b. **TYPECHECK**
+- b. **TYPECHEC
+K**
 - c. **SECURITY** - d
 efensive strategies in the code, plus scanning
   with specialized tools
@@ -134,7 +136,8 @@ The sanctioned escape from circling - creative thinking, bounded.
   the break rule firing twice on the same reason, research
   returning nothing new, or the developer declaring unexplored
   territory.
-- **Action**: the next proposal set carries exactly one marked
+- **Action**: the next proposal set ca
+rries exactly one marked
   wildcard option, reasoned seriously like any other. The mark
   names the kind: `wildcard:contrarian` (the least-obvious path,
   against the working assumption), `wildcard:analogy` (a solved
