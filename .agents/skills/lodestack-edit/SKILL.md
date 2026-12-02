@@ -175,7 +175,7 @@ INTENT = REASON, IMPACT = ANALYZE, PROPAGATE absorbed into VERIFY
 still decode.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `a7033902`.
+Constitution: `constitution/LodeStack.md` at `e844a4ce`.
 Context: [Reference.md](Reference.md). Tool recipes:
 `tree-sitter-edit recipes` prints the embedded cookbook (the single
 source); `tree-sitt
