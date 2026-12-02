@@ -126,6 +126,14 @@ def main():
         for p in sorted(d.rglob("*"))
         if p.is_file() and p.name not in LEDGER_FILES | {"SKILL.md"}
     }
+    # ../shared/ links escape the packaged skill dir; bundle the referenced
+    # shared files under shared/ and rewrite the links to stay inside it.
+    shared = d.parent / "shared"
+    for ref in sorted(set(re.findall(r"\]\(\.\./shared/([^)]+)\)", body))):
+        src = shared / ref
+        if src.is_file():
+            assets["shared/" + ref] = src.read_text(encoding="utf-8")
+            body = body.replace(f"](../shared/{ref})", f"](shared/{ref})")
     key = os.environ.get("MISTRAL_MCP_API_KEY")
     if not key:
         raise SystemExit("MISTRAL_MCP_API_KEY not set in environment")
