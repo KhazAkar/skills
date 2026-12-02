@@ -31,10 +31,16 @@ record; **lodestack-edit** runs the VERIFY gates these rules feed;
 verified. Link, do not restate.
 
 ## First principle
-Verbatim from the constitution:
+Verbatim from the constitution (drop 2026-11-21):
 
-> Code with quality equal being maintainable and defendable by
-> human without AI assistance, of junior level skill level.
+> Code written with principal level quality/comprehension/knowledge/creativity
+> while equally being maintainable and defendable by human without AI
+> assistance, of junior level skill level.
+
+The agent-side bar, as a rule: the agent aims at principal-level
+quality, comprehension, knowledge and creativity in its output, while
+the code itself stays maintainable and defendable by a junior without
+AI help. `gate: review`
 
 Values in order: safety (correctness, bounded behavior), performance
 (including the developer's performance), experience (clarity,
