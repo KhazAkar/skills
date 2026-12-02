@@ -4,7 +4,7 @@ description: "Durable project memory - the LodeStack Memory contract. lode/ stru
 version: "2.2.0"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "753997cbaf01e79114bc2c58f687225cfc52ff7c"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - lodestack
   - memory
@@ -231,5 +231,5 @@ approaches tried, blockers, next steps.
 - "Handover" -> write `lode/tmp/handover-<date>.md`
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `753997cb`.
+Constitution: `constitution/LodeStack.md` at `63266021`.
 Context and mappings: [Reference.md](Reference.md).
