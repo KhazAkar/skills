@@ -9,6 +9,7 @@ content, so they are skipped (same rule as registry_sync.py).
 
 Usage: python scripts/localai_export.py [outdir]   (default: dist/)
 """
+import re
 import sys
 import zipfile
 from pathlib import Path
@@ -29,6 +30,24 @@ def main():
             for f in sorted(d.rglob("*")):
                 if f.is_file() and f.name not in LEDGER_FILES:
                     z.write(f, f"{d.name}/{f.relative_to(d)}")
+            # ../shared/ links resolve one level above the skill folder;
+            # bundle the referenced shared files at the zip root under
+            # shared/ so the links keep working after import (the skill
+            # folder sits at the zip root). Containment: only files inside
+            # .agents/skills/shared, never absolute or .. paths.
+            shared_root = (SKILLS / "shared").resolve()
+            for f in sorted(d.rglob("*.md")):
+                if not f.is_file():
+                    continue
+                text = f.read_text(encoding="utf-8", errors="replace")
+                for ref in set(re.findall(r"\]\(\.\./shared/([^)]+)\)", text)):
+                    if not ref or ref.startswith("/") or ".." in Path(ref).parts:
+                        continue
+                    src = (shared_root / ref).resolve()
+                    if shared_root in src.parents and src.is_file():
+                        arc = f"shared/{ref}"
+                        if arc not in z.namelist():
+                            z.write(src, arc)
         print(zpath)
 
 
