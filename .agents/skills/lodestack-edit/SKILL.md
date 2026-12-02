@@ -4,7 +4,7 @@ description: "The LodeStack Edit contract - the code-editing cycle for every cod
 version: "1.1.1"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "a7033902800284dbfb8857af74558765243fb85b"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - lodestack
   - edit
@@ -176,7 +176,7 @@ INTENT = REASON, IMPACT = ANALYZE, PROPAGATE absorbed into VERIFY
 still decode.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `a7033902`.
+Constitution: `constitution/LodeStack.md` at `63266021`.
 Context: [Reference.md](Reference.md). Tool recipes:
 `tree-sitter-edit recipes` prints the embedded cookbook (the single
 source); `tree-sitter-edit man` carries it as the RECIPES section. No
