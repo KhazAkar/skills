@@ -128,12 +128,19 @@ def main():
     }
     # ../shared/ links escape the packaged skill dir; bundle the referenced
     # shared files under shared/ and rewrite the links to stay inside it.
-    shared = d.parent / "shared"
+    shared_root = (d.parent / "shared").resolve()
     for ref in sorted(set(re.findall(r"\]\(\.\./shared/([^)]+)\)", body))):
-        src = shared / ref
-        if src.is_file():
-            assets["shared/" + ref] = src.read_text(encoding="utf-8")
-            body = body.replace(f"](../shared/{ref})", f"](shared/{ref})")
+        # Containment: only files inside .agents/skills/shared may be
+        # bundled and sent to the registry, whatever the link text says.
+        if not ref or ref.startswith("/") or ".." in Path(ref).parts:
+            print(f"  skip shared ref {ref!r}: escapes shared/")
+            continue
+        src = (shared_root / ref).resolve()
+        if shared_root not in src.parents or not src.is_file():
+            print(f"  skip shared ref {ref!r}: not a file under shared/")
+            continue
+        assets["shared/" + ref] = src.read_text(encoding="utf-8")
+        body = body.replace(f"](../shared/{ref})", f"](shared/{ref})")
     key = os.environ.get("MISTRAL_MCP_API_KEY")
     if not key:
         raise SystemExit("MISTRAL_MCP_API_KEY not set in environment")
