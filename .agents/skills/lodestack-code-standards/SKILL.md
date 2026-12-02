@@ -4,7 +4,7 @@ description: "The LodeStack Code Standards contract - one universal rule set dis
 version: "1.0.4"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "a7033902800284dbfb8857af74558765243fb85b"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - lodestack
   - code-standards
@@ -136,5 +136,5 @@ Distilled rule digests per source in `refs/`: `power-of-ten.md`,
 - pending distillation from the bought copies; paraphrase-only,
 never verbatim rule text (copyright).
 
-Constitution: `constitution/LodeStack.md` at `a7033902`.
+Constitution: `constitution/LodeStack.md` at `63266021`.
 Context: [Reference.md](Reference.md).
