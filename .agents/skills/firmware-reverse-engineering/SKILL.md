@@ -4,6 +4,7 @@ description: "Use this skill for firmware reverse-engineering work: inventory av
 version: "1.9.2"
 author: "Damian Zaręba"
 license: "MIT"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - firmware
   - reverse-engineering
