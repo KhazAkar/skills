@@ -11,7 +11,9 @@ One skill per folder under `.agents/skills/`:
 - `SKILL.md` - the skill itself (YAML frontmatter + Markdown body)
 - `README.md` - one-line summary, skill ID, version
 - `metadata.json` - id, version, sharing scope
-- optional `Reference.md`, `refs/` and `templates/` support files
+- optional support files, by role: `Reference.md` (context, loaded on
+  demand), `reference/` (per-phase command references), `refs/` (source
+  digests), `templates/` (file templates)
 
 ## Skills (live)
 
@@ -47,6 +49,11 @@ for history.
 
 - Versioning: SKILL.md, metadata.json and README.md bump together.
 - Commits: conventional titles; a change commit, then a bump commit.
+- Headings in every SKILL.md use sentence case ("When to load",
+  "Commands (natural language)").
+- The `constitution:` frontmatter hash is the constitution commit the
+  skill was assembled from; it differs per skill by assembly date.
+  Reference.md files cite the assembly digest commit instead.
 - Mirrors: this repo is the single source for skill content. The
   Mistral Skills registry is a push-only mirror, never edited
   directly. The Devin org installs content snapshots of the repo
