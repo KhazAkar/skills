@@ -57,4 +57,17 @@ for history.
   firmware-development and firmware-reverse-engineering are
   specialized paths on the lode backbone.
 
+## Agent Skills / LocalAI compatibility
+
+The skills follow the public Agent Skills format (agentskills.io) that
+LocalAI imports: SKILL.md frontmatter carries only name, description,
+license and a metadata map (version, author, tags, constitution).
+check_skills.py gates the spec constraints on every push: name pattern
+and folder match, description length, allowed frontmatter fields.
+
+To import into LocalAI, export one zip per skill (the skill folder at
+the zip root) and use Import on the Skills page:
+
+    python scripts/localai_export.py        # writes dist/<name>.zip
+
 Editing this repo? Read [AGENTS.md](AGENTS.md) first.
