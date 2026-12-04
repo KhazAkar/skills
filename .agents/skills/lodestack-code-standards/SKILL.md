@@ -28,7 +28,7 @@ without AI help - understanding is the acceptance test.
 Sibling contracts: **lodestack-memory** owns the ADRs deviations
 record; **lodestack-edit** runs the VERIFY gates these rules feed;
 **lodestack-test-standards** owns how the `test`-gated rules get
-verified. Link, do not restate.
+verified. Sibling contracts are linked, never restated.
 
 ## First principle
 Verbatim from the constitution (drop 2026-11-21):
@@ -49,7 +49,9 @@ maintainability).
 ## The universal rules
 
 Every rule carries a gate annotation - how it becomes a check.
-`test` = a targeted test executes it; `analyzer` = a linter,
+`test` =
+ a targeted test execute
+s it; `analyzer` = a linter,
 typechecker or static analyzer enforces it; `review` = a judgment
 artifact (ADR field, ANALYZE verdict, review note) is the check -
 presence gated, content human.
@@ -87,8 +89,10 @@ presence gated, content human.
   features, abstractions or config knobs. `gate: review`
 - **Comment discipline** - a comment says what the code cannot:
   generic and useful to any future reader; it never restates the
-  code, narrates the current task, or annotates copied code.
-  `gate: review`
+  code, narrates the current task, or annot
+ates copied code.
+  `gate
+: review`
 
 ### Control flow and memory (native-scope)
 Rules that apply where the language has the concept (C, C++, Rust,
@@ -129,7 +133,9 @@ embedded; per-language interpretation in Reference.md):
 ## Deviations and additions
 - A deviation from a universal rule is an **ADR opt-out receipt**:
   which rule, why, scope. Absent receipt = rule applies.
-- Language- or domain-specific practices are **verbatim additions**,
+- Language- or domain-specific practices 
+are **verbatim additions**
+,
   not rewrites of the universal set - they live in
   [Reference.md](Reference.md) interpretation entries.
 - The unified set is one tier. There is no spirit/strict split
