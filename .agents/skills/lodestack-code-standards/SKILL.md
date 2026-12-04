@@ -6,7 +6,7 @@ metadata:
   version: "1.0.4"
   author: "Damian Zaręba"
   tags: "lodestack, code-standards, misra, tigerstyle, safety-critical"
-  constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
+  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
 # Skill: lodestack-code-standards
@@ -144,5 +144,5 @@ Distilled rule digests per source in `refs/`: `power-of-ten.md`,
 - pending distillation from the bought copies; paraphrase-only,
 never verbatim rule text (copyright).
 
-Constitution: `constitution/LodeStack.md` at `63266021`.
+Constitution: `constitution/LodeStack.md` at `aa74f4f3`.
 Context: [Reference.md](Reference.md).

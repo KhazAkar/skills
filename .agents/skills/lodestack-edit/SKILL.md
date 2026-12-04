@@ -6,7 +6,7 @@ metadata:
   version: "1.1.1"
   author: "Damian Zaręba"
   tags: "lodestack, edit, code-review, edit-discipline, tree-sitter"
-  constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
+  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
 # Skill: lodestack-edit
@@ -171,7 +171,7 @@ INTENT = REASON, IMPACT = ANALYZE, PROPAGATE absorbed into VERIFY
 still decode.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `63266021`.
+Constitution: `constitution/LodeStack.md` at `aa74f4f3`.
 Context: [Reference.md](Reference.md). Tool recipes:
 `tree-sitter-edit recipes` prints the embedded cookbook (the single
 source); `tree-sitt

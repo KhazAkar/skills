@@ -6,7 +6,7 @@ metadata:
   version: "2.2.0"
   author: "Damian Zaręba"
   tags: "lodestack, memory, lode, adr, project-memory, knowledge-management"
-  constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
+  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
 # Skill: lodestack-memory
@@ -221,5 +221,5 @@ first, with developer approval (the LODE gate in lodestack-edit
 VERIFY.f).
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `63266021`.
+Constitution: `constitution/LodeStack.md` at `aa74f4f3`.
 Context and mappings: [Reference.md](Reference.md).
