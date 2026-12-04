@@ -1,16 +1,12 @@
 ---
 name: "lodestack-edit"
 description: "The LodeStack Edit contract - the code-editing cycle for every code change, review or refactor. REASON, LOCATE, ANALYZE (agent marks ACCEPT/REJECT per element, table to developer), EDIT via tree-sitter-edit with text-diff fallback, VERIFY gate (LINT, TYPECHECK, SECURITY, FORMAT, TEST, LODE, RECHECK) with an inner EDIT-VERIFY loop, the 3-attempt break rule and the wildcard mechanism on repeat breaks. Load for ALL code work in any project."
-version: "1.1.1"
-author: "Damian Zaręba"
 license: "MIT"
-constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
-tags:
-  - lodestack
-  - edit
-  - code-review
-  - edit-discipline
-  - tree-sitter
+metadata:
+  version: "1.1.1"
+  author: "Damian Zaręba"
+  tags: "lodestack, edit, code-review, edit-discipline, tree-sitter"
+  constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 ---
 
 # Skill: lodestack-edit

@@ -2,11 +2,14 @@
 """Consistency gates for the skills repo (the AGENTS.md contract).
 
 Per skill under .agents/skills/ (excluding shared):
-- SKILL.md frontmatter: all required fields present (name, description,
-  version, author, license, tags, constitution), description nonempty
-  and <= 1024 chars, version is semver MAJOR.MINOR.PATCH, and the
-  constitution hash equals the latest commit touching
-  constitution/LodeStack.md (snapshot doctrine)
+- SKILL.md frontmatter follows the public Agent Skills spec
+  (agentskills.io, as LocalAI imports): top-level only name,
+  description, license (plus optional compatibility, metadata,
+  allowed-tools); version/author/tags/constitution live in the
+  metadata: string map. name matches ^[a-z0-9]+(-[a-z0-9]+)*$ and
+  the folder, description is nonempty and <= 1024 chars, and the
+  constitution hash (metadata.constitution) equals the latest
+  commit touching constitution/LodeStack.md (snapshot doctrine)
 - metadata.json: name matches the folder, version == latestVersion (integers),
   createdAt/updatedAt are valid ISO 8601 UTC timestamps, updatedAt does not
   go backwards vs the baseline ref - unless it equals the skill registry's
@@ -35,7 +38,9 @@ SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 ISO8601 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
-REQUIRED_FIELDS = ["name", "description", "version", "author", "license", "tags", "constitution"]
+REQUIRED_FIELDS = ["name", "description", "license"]
+AGENT_SKILLS_FIELDS = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 TARGET_REF = os.environ.get("TARGET_REF", "origin/main")
 # Illustrative example links that point at files a project would create,
 # not at files in this repo (kept as examples, not real links).
@@ -197,15 +202,50 @@ def fetch_registry_skills():
 
 
 def frontmatter_fields(text):
+    """Parse SKILL.md frontmatter into a flat {key: value} dict.
+
+    Top-level keys keep their hyphens so the Agent Skills allowlist sees
+    them; metadata: entries land as "metadata.<key>". Anything that is
+    not a scalar key: value line (list items, nested maps, inline
+    metadata: {..}) is collected under "__anomalies__" instead of being
+    silently dropped, so invalid frontmatter cannot pass as valid."""
     m = FRONTMATTER.match(text)
     if not m:
         return None
     fields = {}
+    anomalies = []
+    in_metadata = False
     for line in m.group(1).splitlines():
-        fm = re.match(r'^(\w+):\s*"?(.*?)"?\s*$', line)
+        if not line.strip():
+            continue
+        if re.match(r"^metadata:\s*$", line):
+            in_metadata = True
+            continue
+        fm = re.match(r"^([A-Za-z][\w-]*):\s*(.*)$", line)
         if fm:
-            fields[fm.group(1)] = fm.group(2)
+            in_metadata = False
+            key, val = fm.group(1), fm.group(2).strip()
+            if len(val) >= 2 and val[0] == '"' and val[-1] == '"':
+                val = val[1:-1]
+            if key == "metadata" and val:
+                anomalies.append("metadata must be a block map of string keys to string values, got inline value " + repr(val))
+            fields[key] = val
+            continue
+        if in_metadata:
+            mm = re.match(r"^\s+([A-Za-z][\w-]*):\s*\"?(.*?)\"?\s*$", line)
+            if mm:
+                fields["metadata." + mm.group(1)] = mm.group(2)
+            else:
+                anomalies.append("metadata entry " + repr(line.strip()) + " is not a string-to-string mapping")
+            continue
+        anomalies.append("unparseable frontmatter line " + repr(line.strip()))
+    fields["__anomalies__"] = anomalies
     return fields
+
+
+def fmget(fields, key):
+    """Top-level field, or the same key inside the metadata: map."""
+    return fields.get(key, fields.get("metadata." + key, ""))
 
 
 for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != "shared"):
@@ -221,17 +261,28 @@ for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != 
     if fields is None:
         err(f"{name}: SKILL.md has no YAML frontmatter")
         continue
+    for anomaly in fields.pop("__anomalies__", []):
+        err(f"{name}: frontmatter {anomaly}")
     for field in REQUIRED_FIELDS:
         if field not in fields:
             err(f"{name}: SKILL.md frontmatter is missing required field {field!r}")
-    if fields.get("name") != name:
-        err(f"{name}: frontmatter name is {fields.get('name')!r}")
+    top = {k for k in fields if "." not in k}
+    unknown = top - AGENT_SKILLS_FIELDS
+    if unknown:
+        err(f"{name}: frontmatter fields outside the Agent Skills spec: {sorted(unknown)} (move them into metadata:)")
+    nm = fields.get("name", "")
+    if not (1 <= len(nm) <= 64 and NAME_RE.match(nm)):
+        err(f"{name}: name {nm!r} violates ^[a-z0-9]+(-[a-z0-9]+)*$ (1-64 chars)")
+    if not fmget(fields, "author"):
+        err(f"{name}: metadata author is empty")
+    if nm != name:
+        err(f"{name}: frontmatter name is {nm!r}")
     desc = fields.get("description", "")
     if not desc:
         err(f"{name}: description is empty")
     if len(desc) > MAX_DESCRIPTION:
         err(f"{name}: description is {len(desc)} chars (max {MAX_DESCRIPTION})")
-    version = fields.get("version", "")
+    version = fmget(fields, "version")
     if not SEMVER.match(version):
         err(f"{name}: SKILL.md version {version!r} is not MAJOR.MINOR.PATCH")
     const_sha = subprocess.run(
@@ -240,8 +291,8 @@ for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != 
     )
     if const_sha.returncode != 0 or not const_sha.stdout.strip():
         err(f"{name}: cannot resolve the current constitution commit (run inside the git checkout)")
-    elif fields.get("constitution") != const_sha.stdout.strip():
-        err(f"{name}: constitution {fields.get('constitution')!r} != latest constitution/LodeStack.md commit {const_sha.stdout.strip()[:8]}")
+    elif fmget(fields, "constitution") != const_sha.stdout.strip():
+        err(f"{name}: constitution {fmget(fields, 'constitution')!r} != latest constitution/LodeStack.md commit {const_sha.stdout.strip()[:8]}")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     if meta.get("name") != name:
         err(f"{name}: metadata name is {meta.get('name')!r}")

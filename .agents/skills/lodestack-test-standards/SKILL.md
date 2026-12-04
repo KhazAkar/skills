@@ -1,16 +1,12 @@
 ---
 name: "lodestack-test-standards"
 description: "The LodeStack Test Standards contract - tests are executable specifications, not afterthoughts. System/integration level by default, sparse unit and E2E tests, one test file per specification, one test per rule for standard-derived tests, adversarial safety-critical mindset (boundaries, partial failure, timeouts, ordering, concurrency, exhaustion, external impact). Derived from ADR Verification blocks per AMDD. Load when writing, reviewing or designing tests, or deciding what to test at which level."
-version: "1.0.2"
-author: "Damian Zaręba"
 license: "MIT"
-constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
-tags:
-  - lodestack
-  - test-standards
-  - executable-specification
-  - safety-critical
-  - amdd
+metadata:
+  version: "1.0.2"
+  author: "Damian Zaręba"
+  tags: "lodestack, test-standards, executable-specification, safety-critical, amdd"
+  constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 ---
 
 # Skill: lodestack-test-standards
