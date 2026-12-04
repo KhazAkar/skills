@@ -1,19 +1,12 @@
 ---
 name: "firmware-development"
 description: "Use this skill for embedded firmware development in C, C++ or Rust: know the silicon (inventory + datasheets/errata) before coding, build reproducibly with a pinned toolchain, test on the host and in an emulator before flashing, flash with backup+verify and a recovery path — as a specialized path on top of the lodestack-memory backbone, which owns the lode/ folder, ADRs and their update cadence."
-version: "1.3.2"
-author: "Damian Zaręba"
 license: "MIT"
-constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
-tags:
-  - firmware
-  - embedded
-  - c
-  - cpp
-  - rust
-  - hardware
-  - documentation
-  - lode
+metadata:
+  version: "1.3.2"
+  author: "Damian Zaręba"
+  tags: "firmware, embedded, c, cpp, rust, hardware, documentation, lode"
+  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
 # Skill: firmware-development

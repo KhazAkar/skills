@@ -1,17 +1,12 @@
 ---
 name: "lodestack-memory"
 description: "Durable project memory - the LodeStack Memory contract. lode/ structure (lode-map, summary, terminology, practices, quirks-and-gotchas, adr/, tasks/, plan/, architecture/, tmp/), the ADR spec (octet slots, status machine, sibling Verification section, TASKLIST bound), Plan and backlog formats and exploration lane. Load when starting projects, making architecture decisions, onboarding a codebase, or whenever a repo has lode/. Ships AGENTS.template.md."
-version: "2.2.0"
-author: "Damian Zaręba"
 license: "MIT"
-constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
-tags:
-  - lodestack
-  - memory
-  - lode
-  - adr
-  - project-memory
-  - knowledge-management
+metadata:
+  version: "2.2.0"
+  author: "Damian Zaręba"
+  tags: "lodestack, memory, lode, adr, project-memory, knowledge-management"
+  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
 # Skill: lodestack-memory
