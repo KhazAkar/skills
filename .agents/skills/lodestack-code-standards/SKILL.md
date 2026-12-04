@@ -1,16 +1,12 @@
 ---
 name: "lodestack-code-standards"
 description: "The LodeStack Code Standards contract - one universal rule set distilled from MISRA C:2025, MISRA C++:2023, NASA JPL Power of Ten, TigerStyle, Zen of Python, YAGNI and Grug-brain, annotated by gate (test / analyzer / review) so hard rules become executable checks. Junior-maintainable, junior-defendable code is the first principle. Per-language additions and deviations (ADR receipts) live in Reference.md. Load when writing or reviewing code, adopting a linter or analyzer, or authoring lode/practices.md."
-version: "1.0.4"
-author: "Damian Zaręba"
 license: "MIT"
-constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
-tags:
-  - lodestack
-  - code-standards
-  - misra
-  - tigerstyle
-  - safety-critical
+metadata:
+  version: "1.0.4"
+  author: "Damian Zaręba"
+  tags: "lodestack, code-standards, misra, tigerstyle, safety-critical"
+  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
 # Skill: lodestack-code-standards
