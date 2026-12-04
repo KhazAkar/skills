@@ -4,7 +4,7 @@ description: "Durable project memory - the LodeStack Memory contract. lode/ stru
 version: "2.2.0"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - lodestack
   - memory
@@ -226,5 +226,5 @@ first, with developer approval (the LODE gate in lodestack-edit
 VERIFY.f).
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `e844a4ce`.
+Constitution: `constitution/LodeStack.md` at `63266021`.
 Context and mappings: [Reference.md](Reference.md).

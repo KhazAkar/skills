@@ -4,7 +4,7 @@ description: "Use this skill for embedded firmware development in C, C++ or Rust
 version: "1.3.2"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - firmware
   - embedded
