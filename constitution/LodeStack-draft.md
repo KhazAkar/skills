@@ -1,24 +1,21 @@
-<!-- LodeStack draft copy: base drop 2026-11-19 with staged and decided amendments applied.
+<!-- LodeStack draft copy: staging area for the next amendment batch.
      Canonical file: LodeStack.md. No version pins attach to this file; skills pin the canonical file only. -->
 
 # LodeStack
 
-Status: DRAFT COPY (2026-11-20). This file holds the constitution
-base drop of 2026-11-19 with the staged and decided amendments
-applied in text. Canonical file: [LodeStack.md](LodeStack.md)
-(blob 46b35b56df95f5929d0ac920c0fb4de859a0dcf5); version pins
-attach to the canonical file only. When the amendment batch ships,
-LodeStack.md takes this content, the four core skills re-pin to
-the new drop (cleanup backlog A3), and this draft resets to the
-next staging cycle.
+Status: DRAFT COPY (2026-12-02). Staging copy of LodeStack.md at drop
+2026-11-21. Amendments stage here first, then ship into the canonical
+file. Canonical file: [LodeStack.md](LodeStack.md); version pins attach
+to the canonical file only.
 
-Amendment ledger (statuses 2026-11-20):
+Constitution drop 2026-11-21: base drop 2026-11-19 with the staged and
+decided amendments applied in text. Amendment ledger (shipped 2026-11-21):
 
 1. First principle gains the agent-side bar: principal-level
    quality/comprehension/knowledge/creativity output while staying
    maintainable and defendable by a junior without AI help.
    Mirrors into lodestack-code-standards as a new rule, gate:
-   review. STAGED (in text; the skills rule is pending).
+   review. SHIPPED (mirrored into lodestack-code-standards in this batch).
 2. LODE gate via lodectl: fixed-as-they-go semantics - every
    finding is dealt with in the same cycle, regardless of ADR
    status: fixed, refuted on record, or adjudged a tool limit
@@ -37,7 +34,8 @@ Amendment ledger (statuses 2026-11-20):
    (in text).
 7. Practice twins: the AGENTS.md Project specific field carries
    order twins of binding lode/practices.md practices. DECIDED
-   2026-11-20; landed in the template and memory 1.4.0; echoed
+   2026-11-20; landed in t
+he template and memory 1.4.0; echoed
    in the AGENTS.md section below.
 8. External tools term: tools named by the skills are external
    tools - binaries invoked from the shell via PATH; a tool
@@ -81,7 +79,8 @@ Development follows AMDD. Following map applies:
 - Test: Written test, derived directly from ADR
 - Code: Code satisfying Architecture
 
-Code is the representation of design described through ADRs and tests, living as end to end contract.
+Code is the representat
+ion of design described through ADRs and tests, living as end to end contract.
 
 ADR - Test - Code makes one development cycle.  
 From implementation point of view code is the source of truth.  
@@ -108,7 +107,8 @@ Wildcard mechanism - the sanctioned escape from circling:
   A wildcard may be a hint (a pointer to a path), not a full solution; a hint that survives first contact becomes a spike in `lode/tmp/`. The mark names its kind (wildcard:contrarian, wildcard:analogy, wildcard:indirect), so the developer can check the rotation
 3. Bound: one wildcard per decision; each new trigger on the same decision rotates the kind (contrarian, then analogy, then indirect); the developer still picks; spike work lands in lode/tmp/
 
-The presence of the marked option is the gate; its honesty is judged by the developer.
+The presence of the mar
+ked option is the gate; its honesty is judged by the developer.
 
 What-if analysis - for decisions under deep uncertainty: explore 4 to 6 branches (best, likely, worst, wildcard, contrarian, second-order). Per branch: what must be true, what it costs and buys, the early signal that it is happening. The branch table is the artifact; it lives in the ADR or lode/tmp/.
 
@@ -142,7 +142,8 @@ Migration path:
 - Delete `lode-project` and `lode/tmp`
 - Add specified line to AGENTS.md
 - Self-Verify the changes in adversarial manner
-- Propose the push with developer-made verification before accepting the action
+- Propose the push with develop
+er-made verification before accepting the action
 
 ## Memory
 
@@ -178,7 +179,8 @@ Template-less, specification made from aboce should be precise and strict enough
 - What to build (feature/fix)
 - When (Now/Backlog)
 - Whole description of feature, written as executable specification
-- Which technologies should we pick? Presented technologies to pick by the developer with provided reasoning + researched by AI agent behind each selection. When the wildcard trigger fires, the proposal list carries exactly one marked least-obvious option, reasoned like any other.
+- Which technologies should we pick? Presented technol
+ogies to pick by the developer with provided reasoning + researched by AI agent behind each selection. When the wildcard trigger fires, the proposal list carries exactly one marked least-obvious option, reasoned like any other.
 - Which technologies should we drop? When technology was selected by developer after agent-made proposition list, rest, within same part, can be rejected. Developer is responsible for providing the reason of rejection of every other proposed technology. Even if agent writes down drop reason, developer owns the decision.
 
 2. ADRs are diagram/model based - input for creating executable specification (test)
@@ -222,7 +224,8 @@ Code editing cycle is the step by step protocol to follow.
 
 Points a-d shall be done using specialized tools for currently used programming language.
 
-SECURITY (c) - means the defensive strategies used in programming which enhance code security, as well as scanning using specialized tools
+SECURITY (c) 
+- means the defensive strategies used in programming which enhance code security, as well as scanning using specialized tools
 
 LODE (f) - verified against `lode/` itself by mandatory usage of the external tool `lodectl`, in fix-as-they-go semantics: run `lodectl check` and deal with every finding in the same cycle, regardless of ADR status - fixed, refuted on record, or adjudged a tool limit that goes upstream; fixes touch lode hygiene only, Accepted ADR substance still changes by superseding; when the binary is missing, install first instead of recording N/A; findings are never silenced, never ignored (repos without `lode/` keep the record-and-offer pattern)
 
@@ -252,7 +255,8 @@ After VERIFY gate passes, present to developer, in tabular form:
 2. Findings done along the work
 3. Potential issues
 
-As next, propose commit message and offer performing the commit after it passes manual developer check.
+As ne
+xt, propose commit message and offer performing the commit after it passes manual developer check.
 
 ## Standards
 
@@ -290,6 +294,7 @@ Defendable: the owner can explain and debug every merged line without AI help; u
 ## AGENTS.md
 
 Not a skill, but a template to fill.
+
 
 Tools named by the skills are external tools: binaries invoked from the shell via PATH. A tool inventory listing (any agent's manifest of sanctioned runtime tools) is never the gate, and inventory absence never means unavailability - check PATH, not the inventory. A missing external tool is never silently skipped: record it, offer installation, then take the manual or text-diff fallback, naming the trigger in the report.
 

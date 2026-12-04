@@ -4,7 +4,7 @@ description: "The LodeStack Code Standards contract - one universal rule set dis
 version: "1.0.4"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - lodestack
   - code-standards
@@ -31,10 +31,16 @@ record; **lodestack-edit** runs the VERIFY gates these rules feed;
 verified. Sibling contracts are linked, never restated.
 
 ## First principle
-Verbatim from the constitution:
+Verbatim from the constitution (drop 2026-11-21):
 
-> Code with quality equal being maintainable and defendable by
-> human without AI assistance, of junior level skill level.
+> Code written with principal level quality/comprehension/knowledge/creativity
+> while equally being maintainable and defendable by human without AI
+> assistance, of junior level skill level.
+
+The agent-side bar, as a rule: the agent aims at principal-level
+quality, comprehension, knowledge and creativity in its output, while
+the code itself stays maintainable and defendable by a junior without
+AI help. `gate: review`
 
 Values in order: safety (correctness, bounded behavior), performance
 (including the developer's performance), experience (clarity,
@@ -142,5 +148,5 @@ Distilled rule digests per source in `refs/`: `power-of-ten.md`,
 - pending distillation from the bought copies; paraphrase-only,
 never verbatim rule text (copyright).
 
-Constitution: `constitution/LodeStack.md` at `e844a4ce`.
+Constitution: `constitution/LodeStack.md` at `63266021`.
 Context: [Reference.md](Reference.md).

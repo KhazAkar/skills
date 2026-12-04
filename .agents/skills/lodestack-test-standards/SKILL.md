@@ -4,7 +4,7 @@ description: "The LodeStack Test Standards contract - tests are executable speci
 version: "1.0.2"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
+constitution: "632660216f81b47ca5ee7f5b227d7da872f00c5c"
 tags:
   - lodestack
   - test-standards
@@ -89,7 +89,7 @@ hat only proves the happy
 once, not that it holds.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `e844a4ce`.
+Constitution: `constitution/LodeStack.md` at `63266021`.
 Context: [Reference.md](Reference.md). v1 `test-standards` ported
 per the per-rule review; additions: one-test-per-rule, ADR
 Verification-block derivation.
