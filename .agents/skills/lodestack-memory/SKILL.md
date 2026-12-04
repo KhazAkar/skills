@@ -4,7 +4,7 @@ description: "Durable project memory - the LodeStack Memory contract. lode/ stru
 version: "2.2.0"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "753997cbaf01e79114bc2c58f687225cfc52ff7c"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - lodestack
   - memory
@@ -30,7 +30,7 @@ LodeStack. The lode is external memory for the developer and agents.
 - **Research before solutions is mandatory.** Shortcuts in code
   manipulation, reasoning and decisions are forbidden.
 
-Sibling contracts (load on demand; link, do not restate):
+Sibling contracts (load on demand; linked, never restated):
 **lodestack-edit** for code changes, **lodestack-code-standards** and
 **lodestack-test-standards** for quality rules. The repo-level
 enforcement file ships here as
@@ -43,16 +43,17 @@ enforcement file ships here as
 
 ## Session start
 1. Read `lode/lode-map.md`, `lode/summary.md`, `lode/terminology.md`
-   before exploring the codebase. The lode-map is the index.
+   before exploring the cod
+eb
+ase. The lode-map is the index.
 2. Show domain knowledge briefly before the first request.
 3. If a project has no `lode/`, work normally; when it would benefit,
    inform and offer setup - `lodectl init` is the one-command answer.
-   In repositories with `lode/`, lodectl (external tool) is
-   mandatory equipment: run `lodectl check` and deal with every
-   finding - fixed, refuted on record, or a named tool-limit
-   follow-up; install it, with developer approval, when the
-   binary is missing. The developer gates the dispositions at
-   review.
+   In a repo with `lode/`, run `lodectl check` and deal with every
+   finding in the same cycle: fixed, refuted on record, or a named
+   tool-limit follow-up. Never silenced. Missing binary: offer install
+   first, with developer approval. The developer gates the
+   dispositions at review. Details: [Reference.md](Reference.md).
 
 ## Structure
 ```
@@ -83,8 +84,10 @@ order twin, in one commit.
 
 Rules for every file: one topic per file; at most 250 lines, except
 `lode/lode-map.md`, which is exempt only from the line cap; link to
-code by path plus symbol name (`path/file.ext` + `symbol` - never a
-line number: lines rot, symbols are the stable anchor); link between
+code by path plus symbol name (`path/file.ext` + `symbol` - n
+ever a
+line num
+ber: lines rot, symbols are the stable anchor); link between
 files; current state only
 (changelog goes to `tmp/`); all diagrams valid mermaid; every
 `architecture/` file carries one.
@@ -130,7 +133,9 @@ below follow in this exact order.
    Specification: testable assertions (given X, when Y, then Z).
    The ADR->test derivation must be mechanical.
 7. **Pick** - technologies to use. The agent proposes a researched
-   list with reasoning; the developer picks and owns the reason.
+   list with reasoning; the developer pic
+ks and owns the 
+reason.
    When the wildcard trigger fires, the proposal list carries
    exactly one marked least-obvious option, reasoned like any
    other (mechanism: lodestack-edit).
@@ -172,7 +177,9 @@ it lives in the ADR or `lode/tmp/`.
 - `PLAN-<YYYY-MM-DD>-<seq>.md` for plans; `BL-<YYYY-MM-DD>-<seq>.md`
   for feature-sized backlog items.
 - Contents: a phase to-do list with a one-line title per phase; a
-  high-level description of what each phase builds; a high-level
+  high-level description of wh
+at each phase bui
+lds; a high-level
   mermaid model of elements, connections and dependencies between
   phases.
 - An executing Plan can create one or several ADRs.
@@ -196,40 +203,28 @@ approaches tried, blockers, next steps.
 - Applies to lode files, ADRs, summaries and commit messages.
 
 ## Commands (natural language)
-- "Set up lode/" -> run `lodectl init`
-  (gitlab.com/r3xxar/lodectl); if the binary is missing, install it
-  (`go install gitlab.com/r3xxar/lodectl@latest`) with developer
-  approval - the Structure section above is the fallback only
-  until the install lands
-- "What is open in the backlog?" -> run `lodectl backlog`
-  (gitlab.com/r3xxar/lodectl); install first when missing, as above
-- "Create ADR for X" -> run `lodectl adr new -title "X"`, then write
-  substance per the ADR spec above
-- "Create PLAN for X" -> run `lodectl plan new -title "X"`, then write
-  substance per the Plan section
-- "Create TASKLIST for ADR-X" -> run `lodectl task new <adr-id>`,
-  then replace the seeded steps with the real work
-- lodectl missing -> offer installation first; only when the
-  developer declines, scaffold verbatim per [Reference.md](Reference.md)
-- the command is rejected as unknown (old binary) -> offer the
-  `@latest` upgrade first; when the developer declines or the command
-  stays unknown, scaffold verbatim per [Reference.md](Reference.md)
-- either manual path keeps every spec above binding
-- "Check lode" -> run `lodectl check`
-  (gitlab.com/r3xxar/lodectl) - it gates the lode structure and
-  hygiene suite, incl. mermaid-missing and mermaid-syntax-error among
-  the other checks. Mandatory in repos with `lode/`: deal with
-  every finding in the same cycle, regardless of ADR status -
-  fixed, refuted on record, or a named tool-limit follow-up; a
-  missing binary means install first, and a finding is never
-  silenced (the LODE gate in lodestack-edit VERIFY.f)
-- "How do I use lodectl?" -> `lodectl help` or
-  `lodectl <command> --help`; full reference page: `lodectl man`
-  (search it: `lodectl man | grep <topic>`); finding explanations:
-  `lodectl recipes`
-- "Run OSMM assessment" -> dated pass table into `lode/osmm.md`
-- "Handover" -> write `lode/tmp/handover-<date>.md`
+
+| You say | Run | If the binary is missing / command unknown |
+|---|---|---|
+| "Set up lode/" | `lodectl init` | offer `go install gitlab.com/r3xxar/lodectl@latest`, developer-approved; scaffold per [Reference.md](Reference.md) only if declined |
+| "What is open in the backlog?" | `lodectl backlog` | same install offer |
+| "Create ADR for X" | `lodectl adr new -title "X"`, then write substance per the ADR spec above | same, or scaffold per Reference.md |
+| "Create PLAN for X" | `lodectl plan new -title "X"`, then write substance per the Plan section | same, or scaffold per Reference.md |
+| "Create TASKLIST for ADR-X" | `lodectl task new <adr-id>`, then replace the seeded steps | same, or scaffold per Reference.md |
+| "Check lode" | `lodectl check` (gates lode structure and hygiene, incl. mermaid-missing and mermaid-syntax-error) | offer install first; `N/A` only in repos without `lode/` |
+| "How do I use lodectl?" | `lodectl help`, `lodectl <command> --help`, `lodectl man`, `lodectl recipes` | n/a |
+| "Run OSMM assessment" | dated pass table into `lode/osmm.md` | n/a |
+
+| "Handover" | write `lode/tmp/handover-<date>.md` | n/a |
+
+An unknown command on an old binary means: offer the `@latest` upgrade
+first. A manual scaffold keeps every spec above binding.
+In a repo with `lode/`, run `lodectl check` and deal with every
+finding in the same cycle: fixed, refuted on record, or a named
+tool-limit follow-up. Never silenced. Missing binary: offer install
+first, with developer approval (the LODE gate in lodestack-edit
+VERIFY.f).
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `753997cb`.
+Constitution: `constitution/LodeStack.md` at `e844a4ce`.
 Context and mappings: [Reference.md](Reference.md).

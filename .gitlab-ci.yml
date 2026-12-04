@@ -4,6 +4,8 @@ stages:
 skill-consistency:
   stage: check
   image: python:3.12
+  variables:
+    GIT_DEPTH: "0"
   script:
     - git fetch origin main
     - export TARGET_REF="${CI_COMMIT_SHA}^"

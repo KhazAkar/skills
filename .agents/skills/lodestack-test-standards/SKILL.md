@@ -4,7 +4,7 @@ description: "The LodeStack Test Standards contract - tests are executable speci
 version: "1.0.2"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "a7033902800284dbfb8857af74558765243fb85b"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - lodestack
   - test-standards
@@ -24,7 +24,7 @@ intent; the test makes it checkable; the code satisfies both.
 Sibling contracts: **lodestack-memory** owns the ADR whose
 Verification block a test derives from; **lodestack-edit** runs
 VERIFY's TEST box; **lodestack-code-standards** owns the rules that
-`gate: test` points at. Link, do not restate.
+`gate: test` points at. Sibling contracts are linked, never restated.
 
 ## The derivation
 
@@ -37,10 +37,12 @@ VERIFY's TEST box; **lodestack-code-standards** owns the rules that
   application point - bounded-loop breach, assertion on bad input.
   No shotgun parametrization that hides which rule failed.
 - **Tests change with the code they specify.** Same Edit cycle, same
-  commit - a specification update is part of the change, not a
+  commit - a specification update is part of the change, not
+ a
   follow-up task.
 
-## Levels
+##
+ Levels
 
 - **System/integration level by default.** Tests exercise the
   contract across real boundaries - the code plus its actual
@@ -81,11 +83,13 @@ failure do to everything else? Cover the categories that fit:
 - **External impact** - what a failure writes, sends or leaves
   behind outside the component
 
-A test suite that only proves the happy path proves the code ran
+A test suite t
+hat only proves the happy
+ path proves the code ran
 once, not that it holds.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `a7033902`.
+Constitution: `constitution/LodeStack.md` at `e844a4ce`.
 Context: [Reference.md](Reference.md). v1 `test-standards` ported
 per the per-rule review; additions: one-test-per-rule, ADR
 Verification-block derivation.

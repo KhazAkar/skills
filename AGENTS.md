@@ -50,7 +50,8 @@ fallback, naming the trigger in the report.
 
 - Follow loaded skills strictly.
 - Commits are authored by the developer's git identity; the agent
-  never overrides author or committer. Agent assistance is recorded
+  never overrides author or commit
+ter. Agent assistance is recorded
   only in the trailer:
   `Assisted-By: [agent name] <email>` (example:
   `Assisted-By: Mistral Vibe <vibe@mistral.ai>`)
@@ -90,13 +91,15 @@ fallback, naming the trigger in the report.
 Since this is the r3xxar/skills repository, few extra rules apply:
 
 - Keep one skill per folder under `.agents/skills/<name>/`:
-  SKILL.md, README.md, metadata.json; optional Reference.md,
-  `refs/`, `templates/`.
+  SKILL.md, README.md, metadata.json; optional support files by role:
+  Reference.md (context), `reference/` (per-phase commands), `refs/`
+  (source digests), `templates/`.
 - Bump the version triple together in the bump commit, never skip
   a file: SKILL.md `version:` (semver), metadata.json
   `version`/`latestVersion`/`updatedAt`, README.md
   `## Version`. The 2026-11-03 1.3.0 bump skipped two and created
-  ledger drift.
+  ledger dr
+ift.
 - Land every skill release through `scripts/registry_sync.py`:
   the push assigns the integer revision; mirror it back into the
   ledgers. The ledger never runs ahead of the registry.

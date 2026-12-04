@@ -3,8 +3,10 @@
 
 Per skill under .agents/skills/ (excluding shared):
 - SKILL.md frontmatter: all required fields present (name, description,
-  version, author, license, tags), description nonempty and <= 1024 chars,
-  version is semver MAJOR.MINOR.PATCH
+  version, author, license, tags, constitution), description nonempty
+  and <= 1024 chars, version is semver MAJOR.MINOR.PATCH, and the
+  constitution hash equals the latest commit touching
+  constitution/LodeStack.md (snapshot doctrine)
 - metadata.json: name matches the folder, version == latestVersion (integers),
   createdAt/updatedAt are valid ISO 8601 UTC timestamps, updatedAt does not
   go backwards vs the baseline ref - unless it equals the skill registry's
@@ -33,7 +35,7 @@ SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 ISO8601 = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$")
 FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 LINK = re.compile(r"\]\(([^)#\s]+)(?:#[^)]*)?\)")
-REQUIRED_FIELDS = ["name", "description", "version", "author", "license", "tags"]
+REQUIRED_FIELDS = ["name", "description", "version", "author", "license", "tags", "constitution"]
 TARGET_REF = os.environ.get("TARGET_REF", "origin/main")
 # Illustrative example links that point at files a project would create,
 # not at files in this repo (kept as examples, not real links).
@@ -48,7 +50,8 @@ def err(msg):
 
 
 def parse_ts(ts):
-    """Parse an ISO 8601 UTC timestamp; return None if invalid or impossible."""
+    """Parse an ISO 8601 UTC timestamp; return None if invalid or impossible
+."""
     if not isinstance(ts, str) or not ISO8601.match(ts):
         return None
     try:
@@ -109,7 +112,8 @@ def eligible_repo_skills():
 
 def _parse_registry_rows(rows):
     """Build {name: fields} and status string from a list_skills rows list."""
-    repo_names = eligible_repo_skills()
+    repo_names = eligib
+le_repo_skills()
     if not rows:
         if repo_names is None:
             return {}, (f"empty: 0 checked skills matched in registry "
@@ -154,7 +158,8 @@ def fetch_registry_skills():
     if not key:
         _registry_status = "skipped: MISTRAL_MCP_API_KEY is not set"
         return {}
-    rpc = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+    r
+pc = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
            "params": {"name": "list_skills", "arguments": {"limit": 200}}}
     req = urllib.request.Request(
         REGISTRY_URL, data=json.dumps(rpc).encode(),
@@ -207,7 +212,8 @@ def frontmatter_fields(text):
 
 for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != "shared"):
     name = skill_dir.name
-    skill_md = skill_dir / "SKILL.md"
+    skill_md = sk
+ill_dir / "SKILL.md"
     meta_path = skill_dir / "metadata.json"
     readme = skill_dir / "README.md"
     if not (skill_md.is_file() and meta_path.is_file() and readme.is_file()):
@@ -231,7 +237,14 @@ for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != 
     version = fields.get("version", "")
     if not SEMVER.match(version):
         err(f"{name}: SKILL.md version {version!r} is not MAJOR.MINOR.PATCH")
-
+    const_sha = subprocess.run(
+        ["git", "log", "-1", "--format=%H", "--", "constitution/LodeStack.md"],
+        capture_output=True, text=True,
+    )
+    if const_sha.returncode != 0 or not const_sha.stdout.strip():
+        err(f"{name}: cannot resolve the current constitution commit (run inside the git checkout)")
+    elif fields.get("constitution") != const_sha.stdout.strip():
+        err(f"{name}: constitution {fields.get('constitution')!r} != latest constitution/LodeStack.md commit {const_sha.stdout.strip()[:8]}")
     meta = json.loads(meta_path.read_text(encoding="utf-8"))
     if meta.get("name") != name:
         err(f"{name}: metadata name is {meta.get('name')!r}")
@@ -247,7 +260,8 @@ for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != 
             err(f"{name}: metadata {ts_field} is not a valid ISO 8601 UTC timestamp: {ts!r}")
     baseline = subprocess.run(
         ["git", "rev-parse", "--verify", "--quiet", TARGET_REF],
-        capture_output=True, text=True,
+        capture_output=True, text=Tru
+e,
     )
     if baseline.returncode != 0:
         err(f"{name}: cannot read baseline ref {TARGET_REF}; fetch it before running the gate")
@@ -290,7 +304,8 @@ for md in sorted(ROOT.rglob("*.md")):
 print(f"registry validation: {_registry_status}")
 if errors:
     print("SKILL CHECK FAILED:")
-    for e in errors:
+    fo
+r e in errors:
         print(f"  - {e}")
     sys.exit(1)
 print("skill checks passed")

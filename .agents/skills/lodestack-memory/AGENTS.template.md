@@ -35,20 +35,13 @@ exists in this environment:
   `lodectl help`, `lodectl <command> --help`, or `lodectl man`
   (search it: `lodectl man | grep <topic>`).
 
-In a repo with `lode/`, lodectl is mandatory equipment, not
-optional: run `lodectl check` and deal with every finding before
-the gated work ends - fixed in `lode/`, refuted on record with a
-one-line reason, or adjudged a tool limit that goes upstream;
-findings are never silenced, never ignored, and the developer
-gates the dispositions at review. When the binary is missing,
-install it with developer approval instead of recording `N/A`.
-`N/A` applies only to repositories without `lode/`. Fixes touch
-lode hygiene; Accepted ADR substance still changes by
-superseding.
-
-A missing tool is never silently skipped: record it, offer
-installation, and only then take the manual or text-diff
-fallback, naming the trigger in the report.
+In a repo with `lode/`, run `lodectl check` and deal with every
+finding before the gated work ends: fixed, refuted on record, or a
+named tool-limit follow-up. Never silenced. Missing binary: offer
+install first, with developer approval. `N/A` applies only to
+repositories without `lode/`. The developer gates the dispositions
+at review. Fixes touch lode hygiene; Accepted ADR substance still
+changes by superseding.
 
 ## Rules
 
@@ -88,7 +81,8 @@ fallback, naming the trigger in the report.
 - The agent explains until the developer understands - 'make it
   work' alone is not done; the developer's comprehension is part of
   acceptance.
-- **Delegation**: the developer may pre-approve a bounded scope
+- **Delegation**: the developer may pre-approve a bounde
+d scope
   ("run autonomously until VERIFY fails or the phase completes").
   That is one gate decision, not a shortcut. The agent records it,
   works the scope, and stops at the bound.
@@ -115,4 +109,6 @@ together with its order twin, in one commit; when the two
 disagree, the agent reports the gap and asks before fixing
 either. An empty section is valid.
 
-Since this is `<project>` repository, few extra rules apply:
+Fill in the rules for `<project>` below, one enforceable order per
+bullet. Delete this sentence once the section is filled. An empty
+section is valid.

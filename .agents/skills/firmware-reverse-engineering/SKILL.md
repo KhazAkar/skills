@@ -4,6 +4,7 @@ description: "Use this skill for firmware reverse-engineering work: inventory av
 version: "1.9.2"
 author: "Damian Zaręba"
 license: "MIT"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - firmware
   - reverse-engineering
@@ -33,7 +34,7 @@ decision is taken, the affected `lode/` files updated at the end of each
 cycle (one user prompt/feature). This skill adds only firmware-specific file
 names (see *Lode files* below).
 
-## When to Load
+## When to load
 - Planning which read/analysis methods are feasible given available hardware
 - Dumping or analyzing firmware from a device
 - Identifying unknown chips, register maps, or boot sequences
@@ -43,6 +44,8 @@ names (see *Lode files* below).
 - Onboarding a new target into an existing reversing effort
 
 ## Shared references
+
+
 Shared content lives in `../shared/` and is used by
 firmware-development too. Link to it, never copy it.
 
@@ -53,18 +56,12 @@ on-chip debug dumps; a logic analyzer enables bus capture; an oscilloscope
 verifies power/reset sequencing; a soldering station enables rework and
 fly-wires. Ask the user once and record the answers in `lode/toolchain.md`.
 
-Ask at minimum about:
+Ask once which tools exist (probe, soldering station, multimeter,
+logic analyzer, oscilloscope, other) and record the answers in
+`lode/toolchain.md` (checklist:
+[../shared/hardware-inventory.md](../shared/hardware-inventory.md)).
 
-- **Programmer / debug probe** — JTAG adapter (with model name), SWD adapter,
-  UART adapter, ISP/SPI flasher, test clip / programming foot
-- **Soldering station** — iron and/or hot-air rework (for lifting parts,
-  attaching fly wires, reworking footprints)
-- **Multimeter** — continuity, voltage rails, identifying pull-ups/pull-downs
-- **Logic analyzer** — capture bus traffic (UART, SPI, I2C, SWD/SWJ)
-- **Oscilloscope** — power sequencing, reset/BOOT timing, clock presence
-- **Other** — standalone chip programmer, microscope, UV/EEPROM eraser, etc.
-
-Then:
+Then:Then:
 
 - Map each planned step to a tool that is actually available.
 - If a needed method lacks its tool, either source the tool or choose the
@@ -82,20 +79,22 @@ perform that phase.
 Before any operation that could read, write, or erase the target, create a
 read-only, checksummed backup of every readable region (flash, EEPROM, fuses,
 OTP, calibration). Preserve fuses/OTP/calibration separately; they are often
-one-way writes. Confirm the backup is restorable before touching the live
-device further. Work only from copies after this point.
+one-way writes. Confirm the backup is restora
+ble before touching the live
+device further. Work only from copies after this point. Feeds `lode/backups.md`.
 
 See **[../shared/backup.md](../shared/backup.md)** for `flashrom` and `openocd`
 dump/verify commands, the lowest-invasive-path selection, and the SHA-256
 checksum step.
 
 ### 2. Research the hardware (datasheets & erratas)
-Firmware only makes sense in the context of its silicon. For each part on the
+Firmware
+ only makes sense in the context of its silicon. For each part on the
 board, identify it from markings, find the datasheet **and errata** from the
 vendor, convert the PDFs to greppable markdown, then grep around for registers,
 addresses, and errata notes. Build a register/address map from the datasheet
 and cross-reference it against the binary. Never reason about a register
-address without the matching datasheet entry.
+address without the matching datasheet entry. Feeds `lode/silicon-map.md` and `lode/register-map.md`.
 
 See **[../shared/datasheets.md](../shared/datasheets.md)** for the `anydoc`
 PDF→markdown flow, grep patterns, and the datasheet/errata research loop.
@@ -105,13 +104,9 @@ Structure, ADR format and update cadence come from **lodestack-memory**.
 Firmware reverse-engineering adds these files (shared with
 firmware-development where the name matches):
 
-- `silicon-map.md` — parts on the board, their packages, and datasheet links.
-- `register-map.md` — peripheral bases, MMIO regions, and known registers.
-- `memory-map.md` — flash regions, RAM, EEPROM/fuses, vector/boot addresses.
-- `boot-sequence.md` — reset path from entry point to first user code.
-- `backups.md` — what was dumped, from where, with which command + checksum.
-- `toolchain.md` — programmer, disassembler, emulator, scripts, versions, and
-  the Phase 0 hardware inventory.
+- Common firmware lode files: `silicon-map.md`, `register-map.md`,
+  `memory-map.md`, `boot-sequence.md`, `backups.md`, `toolchain.md`
+  (per-file detail: [../shared/lode-files.md](../shared/lode-files.md)).
 
 Decisions that get an ADR when taken: tool choice, read voltage, assumed
 reset vector, identification of a part from a partial marking, a Phase 0
@@ -120,17 +115,19 @@ method chosen because the ideal tool was unavailable.
 ### 4. Analyze the dump (static)
 Once a verified copy exists, never touch the original backup for analysis —
 work on a copy. Trips the binary with cheap, deterministic tools before
-reaching for a disassembler/emulator: `binwalk` finds *structure*, `strings`
+reaching for a disassembler/emulator: `
+binwalk` finds *structure*, `strings`
 finds *meaning*, `xxd` confirms *exactly* what bytes live where. For deeper
 work, cross binutils (`objdump`/`readelf`/`nm`) for fast disassembly/symbol
-triage, and Ghidra for non-trivial decompilation.
+triage, and Ghidra for non-trivial decompilation. Cross-reference findings into `lode/register-map.md`.
 
 See **[reference/static-analysis.md](reference/static-analysis.md)** for
 `binwalk`/`xxd`/`strings`/cross-binutils/Ghidra commands and the headless
 analyzer flow.
 
 ### 5. Interact with the device (dynamic)
-Static analysis tells you what the firmware *can* do; dynamic observation tells
+Static analysis tells you what the firmwa
+re *can* do; dynamic observation tells
 you what it *does*. Always run dynamic steps against the backed-up image or a
 spare chip; never mutate the only good copy. Drive the core over JTAG/SWD with
 `openocd`, capture a UART console for the cheapest live signal, attach `gdb` to
@@ -157,21 +154,23 @@ starts from current truth, not memory.
 
 ## Safety Rules
 - **Read before write.** Never write to a device you have not fully backed up.
-- **Lowest safe voltage** for reads; document the voltage used.
+- **Lowest safe voltage** for reads; docum
+ent the voltage used.
 - **Verify every dump** against the device immediately after reading.
 - **Fuses/OTP/calibration are one-way** — back them up first and never re-flash
   without a known-good image.
 - **Don't trust markings** as the sole identifier; cross-check package, pinout,
   and at least one datasheet register against the binary.
 - **Errata change behavior.** Always read the errata, not just the datasheet.
-- **Tools gate methods.** Don't plan a read/analysis method you lack the
+- **Tools gate methods.** Don't plan a read/analysis method you lack
+ the
   hardware to perform; fall back to a non-invasive path or source the tool.
 
 ## Datasheet/Errata Research Loop
 The loop lives in
 [../shared/datasheets.md](../shared/datasheets.md) — link, do not restate.
 
-## Commands (Natural Language)
+## Commands (natural language)
 - *"Inventory my hardware"* → run Phase 0, record answers in
   `lode/toolchain.md`.
 - *"Back up this device"* → dump every readable region, checksum, verify, log to
@@ -194,6 +193,7 @@ The loop lives in
   (`objdump`/`readelf`/`nm`), and Ghidra. See `reference/static-analysis.md`.
 - **Dynamic debugging** — `openocd`, cross `gdb`, UART terminal (`picocom`/
   `screen`), and QEMU. See `../shared/dynamic-debugging.md`.
-- **USB** — `lsusb`, `usbmon`, Wireshark. See `../shared/usb.md`.
+- **USB** — `lsusb`
+, `usbmon`, Wireshark. See `../shared/usb.md`.
 - **Ethernet** — `tcpdump`, Wireshark. See `../shared/ethernet.md`.
 - **CAN** — `can-utils`, `ip` (SocketCAN), Wireshark. See `../shared/can.md`.

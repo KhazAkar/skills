@@ -4,7 +4,7 @@ description: "The LodeStack Edit contract - the code-editing cycle for every cod
 version: "1.1.1"
 author: "Damian Zaręba"
 license: "MIT"
-constitution: "a7033902800284dbfb8857af74558765243fb85b"
+constitution: "e844a4cee68fb85d246544cf4ebbb5baca2790d3"
 tags:
   - lodestack
   - edit
@@ -27,7 +27,7 @@ code - the agent does the work, the developer keeps the judgment.
 Sibling contracts: **lodestack-memory** owns `lode/` and the ADRs a
 REASON cites; **lodestack-code-standards** /
 **lodestack-test-standards** own the quality rules VERIFY enforces.
-Link, do not restate.
+Sibling contracts are linked, never restated.
 
 ## The cycle
 
@@ -48,7 +48,9 @@ big - split it.
 
 ### 3. ANALYZE
 List every dependent of the edit sites: callers, bindings,
-signals/events, UI wiring, config, build files, resources, docs,
+signals/events, U
+I wiring, config, build 
+files, resources, docs,
 packaging. The agent marks each element **ACCEPT** or **REJECT** with
 a short reason - first is agent. Present the status as a table; the
 developer reviews it. No silent members.
@@ -91,31 +93,26 @@ offers to set it up - a gate that cannot run is recorded, never
 silently absent.
 
 - a. **LINT**
-- b. **TYPECHECK**
-- c. **SECURITY** - defensive strategies in the code, plus scanning
+- b. **TYPECHEC
+K**
+- c. **SECURITY** - d
+efensive strategies in the code, plus scanning
   with specialized tools
 - d. **FORMAT**
 - e. **TEST** - the executable specification, derived from the ADR
-- f. **LODE** - the change checked against `lode/` itself. Touched
-  model files - `lode/adr/ADR-*.md`, `lode/plan/PLAN-*.md`,
-  `lode/architecture/*.md` - must carry a valid mermaid diagram.
-  In a repo with `lode/`, `lodectl check` (external tool) is
-  mandatory equipment - it gates the lode structure and hygiene
-  suite, incl. mermaid-missing and mermaid-syntax-error: run it and
-  deal with every finding in the same cycle, regardless of ADR
-  status, inside this gate's EDIT-VERIFY loop. Each finding takes
-  one recorded disposition: FIXED (the `lode/` edit landed),
-  REFUTED (one-line reason it is not a defect), or TOOL-LIMIT
-  (a named upstream follow-up; never weaken `lode/` to make a
-  finding pass). Never silenced, never ignored; the developer
-  gates the dispositions at review. Fixes touch lode hygiene -
-  statuses, links, names, TASKLIST bindings, diagrams; Accepted
-  ADR substance still changes only by superseding or an explicit
-  deviation receipt. If the binary is not on PATH, install it
-  (`go install gitlab.com/r3xxar/lodectl@latest`), with developer
-  approval, before the gate closes; `N/A` is not an exit. If
-  `lode/` is absent, record `N/A` and offer setup (AGENTS
-  contract)
+- f. **LODE** - the change checked against `lode/` itself:
+  - Touched model files (`lode/adr/ADR-*.md`, `lode/plan/PLAN-*.md`,
+    `lode/architecture/*.md`) must carry a valid mermaid diagram.
+  - In a repo with `lode/`, run `lodectl check` and deal with every
+    finding in the same cycle: fixed, refuted on record, or a named
+    tool-limit follow-up. Never silenced. Missing binary: offer
+    install first, with developer approval.
+  - Each finding's disposition is recorded inside this gate's
+    EDIT-VERIFY loop; the developer gates the dispositions at review.
+  - Fixes touch lode hygiene only; Accepted ADR substance changes
+    only by superseding or an explicit deviation receipt.
+  - `lode/` absent: record `N/A` and offer setup.
+  - Details: [Reference.md](Reference.md) (VERIFY edges).
 - g. **RECHECK** - the ANALYZE table re-run against the actual diff:
   every entry edited as declared, or flipped to EXEMPT/REJECT with a
   reason stated. Re-read the changed files: the reported diff must
@@ -129,7 +126,8 @@ VERIFY, nothing more.
 If REASON and VERIFY cannot both be satisfied within 3 attempts,
 break the cycle and surface to the developer as a table: found
 problems, a description of each, proposed solutions - one complete
-paragraph of reasoning per pain point. The developer picks.
+paragra
+ph of reasoning per pain point. The developer picks.
 
 ### Wildcard mechanism
 The sanctioned escape from circling - creative thinking, bounded.
@@ -138,7 +136,8 @@ The sanctioned escape from circling - creative thinking, bounded.
   the break rule firing twice on the same reason, research
   returning nothing new, or the developer declaring unexplored
   territory.
-- **Action**: the next proposal set carries exactly one marked
+- **Action**: the next proposal set ca
+rries exactly one marked
   wildcard option, reasoned seriously like any other. The mark
   names the kind: `wildcard:contrarian` (the least-obvious path,
   against the working assumption), `wildcard:analogy` (a solved
@@ -176,8 +175,9 @@ INTENT = REASON, IMPACT = ANALYZE, PROPAGATE absorbed into VERIFY
 still decode.
 
 ## Sources
-Constitution: `constitution/LodeStack.md` at `a7033902`.
+Constitution: `constitution/LodeStack.md` at `e844a4ce`.
 Context: [Reference.md](Reference.md). Tool recipes:
 `tree-sitter-edit recipes` prints the embedded cookbook (the single
-source); `tree-sitter-edit man` carries it as the RECIPES section. No
+source); `tree-sitt
+er-edit man` carries it as the RECIPES section. No
 bundled copy ships with the skill - the binary is the ground truth.
