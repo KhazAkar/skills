@@ -112,8 +112,7 @@ def eligible_repo_skills():
 
 def _parse_registry_rows(rows):
     """Build {name: fields} and status string from a list_skills rows list."""
-    repo_names = eligib
-le_repo_skills()
+    repo_names = eligible_repo_skills()
     if not rows:
         if repo_names is None:
             return {}, (f"empty: 0 checked skills matched in registry "
@@ -158,8 +157,7 @@ def fetch_registry_skills():
     if not key:
         _registry_status = "skipped: MISTRAL_MCP_API_KEY is not set"
         return {}
-    r
-pc = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+    rpc = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
            "params": {"name": "list_skills", "arguments": {"limit": 200}}}
     req = urllib.request.Request(
         REGISTRY_URL, data=json.dumps(rpc).encode(),
@@ -212,8 +210,7 @@ def frontmatter_fields(text):
 
 for skill_dir in sorted(p for p in SKILLS.iterdir() if p.is_dir() and p.name != "shared"):
     name = skill_dir.name
-    skill_md = sk
-ill_dir / "SKILL.md"
+    skill_md = skill_dir / "SKILL.md"
     meta_path = skill_dir / "metadata.json"
     readme = skill_dir / "README.md"
     if not (skill_md.is_file() and meta_path.is_file() and readme.is_file()):
@@ -260,8 +257,7 @@ ill_dir / "SKILL.md"
             err(f"{name}: metadata {ts_field} is not a valid ISO 8601 UTC timestamp: {ts!r}")
     baseline = subprocess.run(
         ["git", "rev-parse", "--verify", "--quiet", TARGET_REF],
-        capture_output=True, text=Tru
-e,
+        capture_output=True, text=True,
     )
     if baseline.returncode != 0:
         err(f"{name}: cannot read baseline ref {TARGET_REF}; fetch it before running the gate")
@@ -304,8 +300,7 @@ for md in sorted(ROOT.rglob("*.md")):
 print(f"registry validation: {_registry_status}")
 if errors:
     print("SKILL CHECK FAILED:")
-    fo
-r e in errors:
+    for e in errors:
         print(f"  - {e}")
     sys.exit(1)
 print("skill checks passed")
