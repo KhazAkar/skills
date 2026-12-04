@@ -29,6 +29,26 @@ decision is taken, the affected `lode/` files updated at the end of each
 cycle (one user prompt/feature). This skill adds only firmware-specific file
 names (see *Lode files* below).
 
+## Minimum viable
+When the model, the token budget, or the session is constrained, do not skip
+steps, shrink the path. The minimum viable session is, in this order:
+
+1. **Phase 0 inventory** - ask once which tools exist and record the answers
+   in `lode/toolchain.md`. No tool, no method.
+2. **Backup and verify** - dump every readable region, SHA-256 each image,
+   verify against the device, log to `lode/backups.md`. Work only from copies
+   from here on.
+3. **Datasheet and errata loop for the main MCU** - at minimum identify the
+   MCU, convert its datasheet and errata to markdown, and start
+   `lode/silicon-map.md` and `lode/register-map.md`.
+4. **Static triage on a copy** - `binwalk`, `strings`, `xxd`, then cross
+   binutils if needed. Record what was found in the lode files.
+
+Stop there if you must, but stop cleanly: the lode files above must reflect
+what was actually done before the session ends. Dynamic interaction
+(Phase 5) is never part of a minimum viable session; it needs the full
+workflow and a verified backup.
+
 ## When to load
 - Planning which read/analysis methods are feasible given available hardware
 - Dumping or analyzing firmware from a device
