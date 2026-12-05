@@ -1,10 +1,10 @@
 {
   "id": "01a0a202-6dd2-7527-98da-427a41f30106",
   "name": "firmware-reverse-engineering",
-  "version": 4,
-  "latestVersion": 4,
+  "version": 5,
+  "latestVersion": 5,
   "createdAt": "2026-09-14T13:40:16.000000Z",
-  "updatedAt": "2026-11-15T11:26:40.969258Z",
+  "updatedAt": "2026-12-05T22:22:20.947258Z",
   "sharingScope": "private",
   "notes": "",
   "aliases": [
