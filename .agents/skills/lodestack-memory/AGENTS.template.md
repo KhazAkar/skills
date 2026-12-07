@@ -33,13 +33,10 @@ exists in this environment:
   `lodectl man | grep <topic>`). Install: `go install
   gitlab.com/r3xxar/lodectl@latest`.
 
-In a repo with `lode/`, run `lodectl check` and deal with every
-finding before the gated work ends: fixed, refuted on record, or a
-named tool-limit follow-up. Never silenced. Missing binary: offer
-install first, with developer approval. `N/A` applies only to
-repositories without `lode/`. The developer gates the dispositions
-at review. Fixes touch lode hygiene; Accepted ADR substance still
-changes by superseding.
+In a repo with `lode/`, run `lodectl check` before gated work ends
+and deal with every finding as lodestack-memory Session start
+specifies. `N/A` applies only to repositories without `lode/`. The
+developer gates the dispositions at review.
 
 ## Rules
 

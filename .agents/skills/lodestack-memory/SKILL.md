@@ -214,11 +214,7 @@ approaches tried, blockers, next steps.
 
 An unknown command on an old binary means: offer the `@latest` upgrade
 first. A manual scaffold keeps every spec above binding.
-In a repo with `lode/`, run `lodectl check` and deal with every
-finding in the same cycle: fixed, refuted on record, or a named
-tool-limit follow-up. Never silenced. Missing binary: offer install
-first, with developer approval (the LODE gate in lodestack-edit
-VERIFY.f).
+The `lodectl check` disposition rule is the one in Session start above (same as lodestack-edit VERIFY.f); this table only maps phrases to commands.
 
 ## Sources
 Constitution: `constitution/LodeStack.md` at `aa74f4f3`.

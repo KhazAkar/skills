@@ -68,12 +68,10 @@ silently absent.
   - Touched model files (`lode/adr/ADR-*.md`, `lode/plan/PLAN-*.md`,
     `lode/architecture/*.md`) must carry a valid mermaid diagram.
   - In a repo with `lode/`, run `lodectl check` and deal with every
-    finding in the same cycle: fixed, refuted on record, or a named
-    tool-limit follow-up. Never silenced. `lodectl` is an external
-    tool invoked from the shell via PATH - tool-inventory absence
-    never means the binary is unavailable; check PATH, not the
-    inventory. Missing binary: offer install first (`go install
-    gitlab.com/r3xxar/lodectl@latest`), with developer approval.
+    finding exactly as lodestack-memory Session start specifies.
+    `lodectl` is an external tool invoked from the shell via PATH -
+    check PATH, not the tool inventory. Missing binary: offer
+    `go install gitlab.com/r3xxar/lodectl@latest`, developer approval.
   - Each finding's disposition is recorded inside this gate's
     EDIT-VERIFY loop; the developer gates the dispositions at review.
   - Fixes touch lode hygiene only; Accepted ADR substance changes
