@@ -55,6 +55,9 @@ The contract for good editing practice:
   written and the report names the failing entry.
 - Batch results are canonical: the replacement list is ordered by
   byte offset; input order does not change the output or the report.
+- Errors name the failure class (no match, ambiguous match, stale
+  content, unsupported file type, unparseable result) and carry a
+  remediation hint - never a bare failure.
 
 ## VERIFY edges
 
