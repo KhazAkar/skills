@@ -38,9 +38,7 @@ enforcement file ships here as
 
 ## Session start
 1. Read `lode/lode-map.md`, `lode/summary.md`, `lode/terminology.md`
-   before exploring the cod
-eb
-ase. The lode-map is the index.
+   before exploring the codebase. The lode-map is the index.
 2. Show domain knowledge briefly before the first request.
 3. If a project has no `lode/`, work normally; when it would benefit,
    inform and offer setup - `lodectl init` is the one-command answer.
@@ -128,9 +126,7 @@ below follow in this exact order.
    Specification: testable assertions (given X, when Y, then Z).
    The ADR->test derivation must be mechanical.
 7. **Pick** - technologies to use. The agent proposes a researched
-   list with reasoning; the developer pic
-ks and owns the 
-reason.
+   list with reasoning; the developer picks and owns the reason.
    When the wildcard trigger fires, the proposal list carries
    exactly one marked least-obvious option, reasoned like any
    other (mechanism: lodestack-edit).
@@ -142,7 +138,7 @@ lost: Who/context belongs in What, and Where/touched areas belongs
 in Specification.
 
 ### What-if analysis
-For decisions under deep uncertainty: explore 4 to 6 branches
+For decisions under deep uncertainty: explore 6 to 8 branches
 (best, likely, worst, wildcard, contrarian, second-order). Per
 branch: what must be true, what it costs and buys, the early
 signal that it is happening. The branch table is the artifact;
@@ -172,9 +168,7 @@ it lives in the ADR or `lode/tmp/`.
 - `PLAN-<YYYY-MM-DD>-<seq>.md` for plans; `BL-<YYYY-MM-DD>-<seq>.md`
   for feature-sized backlog items.
 - Contents: a phase to-do list with a one-line title per phase; a
-  high-level description of wh
-at each phase bui
-lds; a high-level
+  high-level description of what each phase bulds; a high-level
   mermaid model of elements, connections and dependencies between
   phases.
 - An executing Plan can create one or several ADRs.

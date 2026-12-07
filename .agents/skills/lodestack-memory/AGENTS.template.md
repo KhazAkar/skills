@@ -9,7 +9,7 @@ The LodeStack skills are mandatory for work on this project:
 - **lodestack-memory** - project memory (`lode/`), ADRs, plans
 - **lodestack-edit** - the code-editing cycle
 - **lodestack-code-standards**, **lodestack-test-standards** -
-  quality rules
+  quality rules for code and tests.
 
 If a required skill is not available, inform the developer and offer
 installation before proceeding.
@@ -85,8 +85,7 @@ developer gates the dispositions at review.
 - The agent explains until the developer understands - 'make it
   work' alone is not done; the developer's comprehension is part of
   acceptance.
-- **Delegation**: the developer may pre-approve a bounde
-d scope
+- **Delegation**: the developer may pre-approve a bounded scope
   ("run autonomously until VERIFY fails or the phase completes").
   That is one gate decision, not a shortcut. The agent records it,
   works the scope, and stops at the bound.
