@@ -1,11 +1,11 @@
 ---
 name: "lodestack-edit"
-description: "The LodeStack Edit contract - the code-editing cycle for every code change, review or refactor. REASON, LOCATE, ANALYZE (agent marks ACCEPT/REJECT per element, table to developer), EDIT via tree-sitter-edit with text-diff fallback, VERIFY gate (LINT, TYPECHECK, SECURITY, FORMAT, TEST, LODE, RECHECK) with an inner EDIT-VERIFY loop, the 3-attempt break rule and the wildcard mechanism on repeat breaks. Load for ALL code work in any project."
+description: "The LodeStack Edit contract - the code-editing cycle for every code change, review or refactor. REASON, LOCATE, ANALYZE (agent marks ACCEPT/REJECT per element, table to developer), EDIT via the environment's edit tool with text-diff fallback, VERIFY gate (LINT, TYPECHECK, SECURITY, FORMAT, TEST, LODE, RECHECK) with an inner EDIT-VERIFY loop, the 3-attempt break rule and the wildcard mechanism on repeat breaks. Load for ALL code work in any project."
 license: "MIT"
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Damian Zaręba"
-  tags: "lodestack, edit, code-review, edit-discipline, tree-sitter"
+  tags: "lodestack, edit, code-review, edit-discipline, ast-editing"
   constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
 ---
 
@@ -43,44 +43,15 @@ developer cannot review the full diff in reasonable time, it is too
 big - split it.
 
 ### 3. ANALYZE
-List every dependent of the edit sites: callers, bindings,
-signals/events, U
-I wiring, config, build 
-files, resources, docs,
-packaging. The agent marks each element **ACCEPT** or **REJECT** with
+List every dependent of the edit sites: callers, bindings, signals/events,
+UI wiring, config, build files, resources, docs, packaging.
+The agent marks each element **ACCEPT** or **REJECT** with
 a short reason - first is agent. Present the status as a table; the
 developer reviews it. No silent members.
 
 ### 4. EDIT
 Only the sites and the ACCEPTed elements. Minimal viable diff, in
 cycles; remove removed code completely; match the file's style.
-
-Primary mechanism: **AST via `tree-sitter-edit` (external
-tool)** - usage patterns:
-run `tree-sitter-edit recipes` (embedded markdown cookbook) or
-`tree-sitter-edit man` (roff page, RECIPES section); the binary is the
-ground truth. Why primary: every edit is
-re-parsed before it is written (unparseable output is refused,
-exit 1, nothing written), writes are atomic, and batch results are
-canonical - the reviewable diff is structurally sound. Minimal loop:
-
-```sh
-tree-sitter-edit dump --depth 2 <file>                    # shape first
-tree-sitter-edit edit --query '(...)' --capture n \
-  --text <payload> --dry-run --format diff <file>          # review the hunk
-tree-sitter-edit edit --query '(...)' --capture n \
-  --text <payload> --in-place <file>                      # apply, re-parsed
-```
-
-Fall back to text-diff editing when: the binary is missing, the
-file's grammar is unsupported, or the edit cannot be expressed as
-a query - a query compile error is first an EDIT-loop iteration
-(dump the file's node types, fix the query), fallback only when
-the grammar has no node type for the target. An edit mechanism
-not used is recorded, never silently swapped: binary missing is
-recorded and earns the one-command install offer; the other
-triggers are recorded with a one-line reason in the report. A
-failed VERIFY is not a fallback - it is an inner-loop iteration.
 
 ### 5. VERIFY
 The gate, as checkboxes. Points a-d run specialized tools for the
@@ -89,20 +60,18 @@ offers to set it up - a gate that cannot run is recorded, never
 silently absent.
 
 - a. **LINT**
-- b. **TYPECHEC
-K**
-- c. **SECURITY** - d
-efensive strategies in the code, plus scanning
-  with specialized tools
+- b. **TYPECHECK**
+- c. **SECURITY** - defensive strategies in the code, plus scanning with specialized tools
 - d. **FORMAT**
 - e. **TEST** - the executable specification, derived from the ADR
 - f. **LODE** - the change checked against `lode/` itself:
   - Touched model files (`lode/adr/ADR-*.md`, `lode/plan/PLAN-*.md`,
     `lode/architecture/*.md`) must carry a valid mermaid diagram.
   - In a repo with `lode/`, run `lodectl check` and deal with every
-    finding in the same cycle: fixed, refuted on record, or a named
-    tool-limit follow-up. Never silenced. Missing binary: offer
-    install first, with developer approval.
+    finding exactly as lodestack-memory Session start specifies.
+    `lodectl` is an external tool invoked from the shell via PATH -
+    check PATH, not the tool inventory. Missing binary: offer
+    `go install gitlab.com/r3xxar/lodectl@latest`, developer approval.
   - Each finding's disposition is recorded inside this gate's
     EDIT-VERIFY loop; the developer gates the dispositions at review.
   - Fixes touch lode hygiene only; Accepted ADR substance changes
@@ -122,8 +91,7 @@ VERIFY, nothing more.
 If REASON and VERIFY cannot both be satisfied within 3 attempts,
 break the cycle and surface to the developer as a table: found
 problems, a description of each, proposed solutions - one complete
-paragra
-ph of reasoning per pain point. The developer picks.
+paragraph of reasoning per pain point. The developer picks.
 
 ### Wildcard mechanism
 The sanctioned escape from circling - creative thinking, bounded.
@@ -132,9 +100,8 @@ The sanctioned escape from circling - creative thinking, bounded.
   the break rule firing twice on the same reason, research
   returning nothing new, or the developer declaring unexplored
   territory.
-- **Action**: the next proposal set ca
-rries exactly one marked
-  wildcard option, reasoned seriously like any other. The mark
+- **Action**: the next proposal set carries exactly three marked
+  wildcard options, reasoned seriously like any other. The mark
   names the kind: `wildcard:contrarian` (the least-obvious path,
   against the working assumption), `wildcard:analogy` (a solved
   problem from an unconnected domain - state the structural
@@ -142,9 +109,10 @@ rries exactly one marked
   `wildcard:indirect` (change the frame so the problem dissolves).
   A wildcard may be a hint, not a full solution; a hint that
   survives first contact becomes a spike in `lode/tmp/`.
-- **Bound**: one wildcard per decision; a repeated trigger on the
-  same decision rotates the kind (contrarian, then analogy, then
-  indirect); the developer still picks.
+- **Bound**: three wildcards per decision, exactly one of each kind
+  (contrarian, analogy, indirect); a repeated trigger on the same
+  decision rotates the content within each kind; the developer still
+  picks.
 
 The gate is the marked option's presence; its honesty is the
 developer's to judge.
@@ -156,8 +124,6 @@ After VERIFY passes, present in tabular form:
 1. Summary of what was done
 2. Findings made along the work
 3. Potential issues
-4. Edit mechanism per file: `tree-sitter-edit`, or text-diff with
-   the trigger recorded
 
 Present the VERIFY result itself as a list - one check per line,
 with its status - not as inline prose.
@@ -172,8 +138,6 @@ still decode.
 
 ## Sources
 Constitution: `constitution/LodeStack.md` at `aa74f4f3`.
-Context: [Reference.md](Reference.md). Tool recipes:
-`tree-sitter-edit recipes` prints the embedded cookbook (the single
-source); `tree-sitt
-er-edit man` carries it as the RECIPES section. No
-bundled copy ships with the skill - the binary is the ground truth.
+Context: [Reference.md](Reference.md). The edit mechanism is
+provided by your environment, not by this skill; `lodectl` is the
+only LodeStack external tool this contract mandates (VERIFY.f).

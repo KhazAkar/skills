@@ -3,7 +3,7 @@ name: "lodestack-memory"
 description: "Durable project memory - the LodeStack Memory contract. lode/ structure (lode-map, summary, terminology, practices, quirks-and-gotchas, adr/, tasks/, plan/, architecture/, tmp/), the ADR spec (octet slots, status machine, sibling Verification section, TASKLIST bound), Plan and backlog formats and exploration lane. Load when starting projects, making architecture decisions, onboarding a codebase, or whenever a repo has lode/. Ships AGENTS.template.md."
 license: "MIT"
 metadata:
-  version: "2.2.0"
+  version: "2.2.1"
   author: "Damian Zaręba"
   tags: "lodestack, memory, lode, adr, project-memory, knowledge-management"
   constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
@@ -38,9 +38,7 @@ enforcement file ships here as
 
 ## Session start
 1. Read `lode/lode-map.md`, `lode/summary.md`, `lode/terminology.md`
-   before exploring the cod
-eb
-ase. The lode-map is the index.
+   before exploring the codebase. The lode-map is the index.
 2. Show domain knowledge briefly before the first request.
 3. If a project has no `lode/`, work normally; when it would benefit,
    inform and offer setup - `lodectl init` is the one-command answer.
@@ -79,10 +77,8 @@ order twin, in one commit.
 
 Rules for every file: one topic per file; at most 250 lines, except
 `lode/lode-map.md`, which is exempt only from the line cap; link to
-code by path plus symbol name (`path/file.ext` + `symbol` - n
-ever a
-line num
-ber: lines rot, symbols are the stable anchor); link between
+code by path plus symbol name (`path/file.ext` + `symbol` - never a
+line number: lines rot, symbols are the stable anchor); link between
 files; current state only
 (changelog goes to `tmp/`); all diagrams valid mermaid; every
 `architecture/` file carries one.
@@ -128,12 +124,10 @@ below follow in this exact order.
    Specification: testable assertions (given X, when Y, then Z).
    The ADR->test derivation must be mechanical.
 7. **Pick** - technologies to use. The agent proposes a researched
-   list with reasoning; the developer pic
-ks and owns the 
-reason.
+   list with reasoning; the developer picks and owns the reason.
    When the wildcard trigger fires, the proposal list carries
-   exactly one marked least-obvious option, reasoned like any
-   other (mechanism: lodestack-edit).
+   exactly three marked wildcard options, one of each kind,
+   reasoned like any other (mechanism: lodestack-edit).
 8. **Drop** - the rest of the proposed list. The developer owns the
    rejection reason for each, even when the agent writes it down.
 
@@ -142,11 +136,12 @@ lost: Who/context belongs in What, and Where/touched areas belongs
 in Specification.
 
 ### What-if analysis
-For decisions under deep uncertainty: explore 4 to 6 branches
-(best, likely, worst, wildcard, contrarian, second-order). Per
-branch: what must be true, what it costs and buys, the early
-signal that it is happening. The branch table is the artifact;
-it lives in the ADR or `lode/tmp/`.
+For decisions under deep uncertainty: explore 6 to 8 branches:
+best, likely, worst, second-order, plus wildcards named as in
+lodestack-edit - `wildcard:contrarian`, `wildcard:analogy`,
+`wildcard:indirect`. Per branch: what must be true, what it costs
+and buys, the early signal that it is happening. The branch table
+is the artifact; it lives in the ADR or `lode/tmp/`.
 
 ### Rules
 - Do not edit an Accepted ADR. Exceptions: a technology version bump
@@ -172,9 +167,7 @@ it lives in the ADR or `lode/tmp/`.
 - `PLAN-<YYYY-MM-DD>-<seq>.md` for plans; `BL-<YYYY-MM-DD>-<seq>.md`
   for feature-sized backlog items.
 - Contents: a phase to-do list with a one-line title per phase; a
-  high-level description of wh
-at each phase bui
-lds; a high-level
+  high-level description of what each phase bulds; a high-level
   mermaid model of elements, connections and dependencies between
   phases.
 - An executing Plan can create one or several ADRs.
@@ -209,16 +202,11 @@ approaches tried, blockers, next steps.
 | "Check lode" | `lodectl check` (gates lode structure and hygiene, incl. mermaid-missing and mermaid-syntax-error) | offer install first; `N/A` only in repos without `lode/` |
 | "How do I use lodectl?" | `lodectl help`, `lodectl <command> --help`, `lodectl man`, `lodectl recipes` | n/a |
 | "Run OSMM assessment" | dated pass table into `lode/osmm.md` | n/a |
-
 | "Handover" | write `lode/tmp/handover-<date>.md` | n/a |
 
 An unknown command on an old binary means: offer the `@latest` upgrade
 first. A manual scaffold keeps every spec above binding.
-In a repo with `lode/`, run `lodectl check` and deal with every
-finding in the same cycle: fixed, refuted on record, or a named
-tool-limit follow-up. Never silenced. Missing binary: offer install
-first, with developer approval (the LODE gate in lodestack-edit
-VERIFY.f).
+The `lodectl check` disposition rule is the one in Session start above (same as lodestack-edit VERIFY.f); this table only maps phrases to commands.
 
 ## Sources
 Constitution: `constitution/LodeStack.md` at `aa74f4f3`.

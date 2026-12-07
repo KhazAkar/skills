@@ -43,23 +43,21 @@ the change waits; record the gap.
   and install-time cost; the developer gates it.
 - Adjacent problems go to the backlog, not into the diff.
 
-## tree-sitter-edit guarantees (the why of the primary mechanism)
+## Edit guarantees to be met
 
-Copied from the recipes file; the engine's contract to its callers:
+The contract for good editing practice:
 
-- Every edit is re-parsed before it is written. If the result does
-  not parse, nothing is written and the exit code is 1.
-- `--in-place` and `-o` write atomically (temp file + rename) and
-  preserve the original file mode.
-- Exit codes: `0` success, `1` edit/parse/IO failure, `2` usage
-  error (bad flags, bad query, conflicting flags). stderr carries
-  the message; stdout carries only results.
-- Batch results are canonical: the JSON `replacements` list is
-  sorted by byte offset; `--query`/`--text` order does not change
-  the output source or the report.
-
-A text-diff edit carries none of these guarantees; that is the
-cost the record is tracking.
+- Every edit must be re-checked before it is written. If the result would
+  not parse, nothing is written, and the failure is reported as such.
+- In-place writes are atomic (temp file + rename) and preserve the
+  original file mode.
+- Batch edits are all-or-nothing: if any entry fails, no file is
+  written and the report names the failing entry.
+- Batch results are canonical: the replacement list is ordered by
+  byte offset; input order does not change the output or the report.
+- Errors name the failure class (no match, ambiguous match, stale
+  content, unsupported file type, unparseable result) and carry a
+  remediation hint - never a bare failure.
 
 ## VERIFY edges
 
@@ -68,20 +66,18 @@ cost the record is tracking.
   offer is a proposal; the developer decides.
 - `lode/` absent: LODE = `N/A`-recorded + offer setup
   (inform-and-offer-installation, AGENTS contract).
-- tree-sitter-edit fallback triggers: binary missing, grammar
-  unsupported, or the edit inexpressible as a query -> text-diff,
-  RECORDED (the report's mechanism line). Binary missing also earns
-  the install offer (one command, developer-gated like any tool
-  setup). A failed VERIFY is inner-loop iteration, not a fallback.
+- AST-path fallback triggers: no usable edit tool, grammar or
+  format unsupported, or the edit not expressible structurally
+  -> manual text-diff. A failed VERIFY is inner-loop iteration,
+  not a fallback.
 - SECURITY scope: defensive coding strategies (input validation,
   bounded resources, safe defaults) AND tool scanning - both, not
   either.
 
-## Metrics (slimmed)
+## Metrics
 
 v1 required per-change metrics in commit bodies. v2: the post-VERIFY
 summary table doubles as the commit body - one report, two uses.
-Endorsed by Damian 2026-11-15.
 
 ## OSMM / AMDD slices
 

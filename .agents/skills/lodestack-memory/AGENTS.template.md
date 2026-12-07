@@ -9,7 +9,7 @@ The LodeStack skills are mandatory for work on this project:
 - **lodestack-memory** - project memory (`lode/`), ADRs, plans
 - **lodestack-edit** - the code-editing cycle
 - **lodestack-code-standards**, **lodestack-test-standards** -
-  quality rules
+  quality rules for code and tests.
 
 If a required skill is not available, inform the developer and offer
 installation before proceeding.
@@ -22,26 +22,21 @@ The LodeStack tools are external tools: binaries invoked from
 the shell via PATH. A tool inventory listing (any manifest of
 sanctioned runtime tools) is never the gate, and inventory
 absence never means the tool is unavailable - check PATH, not
-the inventory. Prefer the tool over the manual path whenever it
+the inventory. Strongly prefer the tool over the manual path whenever it
 exists in this environment:
 
-- **tree-sitter-edit** (`tse`) - AST-based surgical edits; the
-  primary EDIT mechanism of lodestack-edit. Query syntax and recipes
-  live in the binary itself: `tree-sitter-edit recipes` (markdown
-  cookbook) or `tree-sitter-edit man` (roff page, RECIPES section).
-- **lodectl** - scaffolds the `lode/` structure, runs the check
-  suite (including mermaid presence and syntax validation), and
-  reports the open backlog (`lodectl backlog`). Usage:
-  `lodectl help`, `lodectl <command> --help`, or `lodectl man`
-  (search it: `lodectl man | grep <topic>`).
+- **lodectl** - the only LodeStack tool this template mandates.
+  Scaffolds the `lode/` structure, runs the check suite (including
+  mermaid presence and syntax validation), and reports the open
+  backlog (`lodectl backlog`). Usage: `lodectl help`,
+  `lodectl <command> --help`, or `lodectl man` (search it:
+  `lodectl man | grep <topic>`). Install: `go install
+  gitlab.com/r3xxar/lodectl@latest`.
 
-In a repo with `lode/`, run `lodectl check` and deal with every
-finding before the gated work ends: fixed, refuted on record, or a
-named tool-limit follow-up. Never silenced. Missing binary: offer
-install first, with developer approval. `N/A` applies only to
-repositories without `lode/`. The developer gates the dispositions
-at review. Fixes touch lode hygiene; Accepted ADR substance still
-changes by superseding.
+In a repo with `lode/`, run `lodectl check` before gated work ends
+and deal with every finding as lodestack-memory Session start
+specifies. `N/A` applies only to repositories without `lode/`. The
+developer gates the dispositions at review.
 
 ## Rules
 
@@ -90,8 +85,7 @@ changes by superseding.
 - The agent explains until the developer understands - 'make it
   work' alone is not done; the developer's comprehension is part of
   acceptance.
-- **Delegation**: the developer may pre-approve a bounde
-d scope
+- **Delegation**: the developer may pre-approve a bounded scope
   ("run autonomously until VERIFY fails or the phase completes").
   That is one gate decision, not a shortcut. The agent records it,
   works the scope, and stops at the bound.
