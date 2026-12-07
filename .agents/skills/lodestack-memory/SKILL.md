@@ -77,10 +77,8 @@ order twin, in one commit.
 
 Rules for every file: one topic per file; at most 250 lines, except
 `lode/lode-map.md`, which is exempt only from the line cap; link to
-code by path plus symbol name (`path/file.ext` + `symbol` - n
-ever a
-line num
-ber: lines rot, symbols are the stable anchor); link between
+code by path plus symbol name (`path/file.ext` + `symbol` - never a
+line number: lines rot, symbols are the stable anchor); link between
 files; current state only
 (changelog goes to `tmp/`); all diagrams valid mermaid; every
 `architecture/` file carries one.
@@ -204,7 +202,6 @@ approaches tried, blockers, next steps.
 | "Check lode" | `lodectl check` (gates lode structure and hygiene, incl. mermaid-missing and mermaid-syntax-error) | offer install first; `N/A` only in repos without `lode/` |
 | "How do I use lodectl?" | `lodectl help`, `lodectl <command> --help`, `lodectl man`, `lodectl recipes` | n/a |
 | "Run OSMM assessment" | dated pass table into `lode/osmm.md` | n/a |
-
 | "Handover" | write `lode/tmp/handover-<date>.md` | n/a |
 
 An unknown command on an old binary means: offer the `@latest` upgrade
