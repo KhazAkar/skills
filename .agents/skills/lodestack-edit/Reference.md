@@ -7,7 +7,7 @@ assembly digest (sections 3, 4, 5), and the v1 `code-edit` skill
 
 ## Cognitive ownership in this contract
 
-The stack's spine - developer own decisions, the agent owns work and
+The stack's spine - you own decisions, the agent owns work and
 memory - shows up here as three mechanics:
 
 - **ANALYZE** produces the judgment surface: the agent's verdicts
@@ -48,7 +48,7 @@ the change waits; record the gap.
 The contract for good editing practice:
 
 - Every edit must be re-checked before it is written. If the result would
-  not parse, nothing is written,
+  not parse, nothing is written, and the failure is reported as such.
 - In-place writes are atomic (temp file + rename) and preserve the
   original file mode.
 - Batch edits are all-or-nothing: if any entry fails, no file is

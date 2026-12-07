@@ -111,9 +111,10 @@ The sanctioned escape from circling - creative thinking, bounded.
   `wildcard:indirect` (change the frame so the problem dissolves).
   A wildcard may be a hint, not a full solution; a hint that
   survives first contact becomes a spike in `lode/tmp/`.
-- **Bound**: one wildcard per decision; a repeated trigger on the
-  same decision rotates the kind (contrarian, then analogy, then
-  indirect); the developer still picks.
+- **Bound**: three wildcards per decision, exactly one of each kind
+  (contrarian, analogy, indirect); a repeated trigger on the same
+  decision rotates the content within each kind; the developer still
+  picks.
 
 The gate is the marked option's presence; its honesty is the
 developer's to judge.
