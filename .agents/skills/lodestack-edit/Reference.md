@@ -68,8 +68,8 @@ The contract for good editing practice:
   (inform-and-offer-installation, AGENTS contract).
 - AST-path fallback triggers: no usable edit tool, grammar or
   format unsupported, or the edit not expressible structurally
-  -> manual text-diff, RECORDED (the report's mechanism line).
-  A failed VERIFY is inner-loop iteration, not a fallback.
+  -> manual text-diff. A failed VERIFY is inner-loop iteration,
+  not a fallback.
 - SECURITY scope: defensive coding strategies (input validation,
   bounded resources, safe defaults) AND tool scanning - both, not
   either.
