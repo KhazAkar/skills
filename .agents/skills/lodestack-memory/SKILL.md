@@ -128,8 +128,8 @@ below follow in this exact order.
 7. **Pick** - technologies to use. The agent proposes a researched
    list with reasoning; the developer picks and owns the reason.
    When the wildcard trigger fires, the proposal list carries
-   exactly one marked least-obvious option, reasoned like any
-   other (mechanism: lodestack-edit).
+   exactly three marked wildcard options, one of each kind,
+   reasoned like any other (mechanism: lodestack-edit).
 8. **Drop** - the rest of the proposed list. The developer owns the
    rejection reason for each, even when the agent writes it down.
 
@@ -138,11 +138,12 @@ lost: Who/context belongs in What, and Where/touched areas belongs
 in Specification.
 
 ### What-if analysis
-For decisions under deep uncertainty: explore 6 to 8 branches
-(best, likely, worst, wildcard, contrarian, second-order). Per
-branch: what must be true, what it costs and buys, the early
-signal that it is happening. The branch table is the artifact;
-it lives in the ADR or `lode/tmp/`.
+For decisions under deep uncertainty: explore 6 to 8 branches:
+best, likely, worst, second-order, plus wildcards named as in
+lodestack-edit - `wildcard:contrarian`, `wildcard:analogy`,
+`wildcard:indirect`. Per branch: what must be true, what it costs
+and buys, the early signal that it is happening. The branch table
+is the artifact; it lives in the ADR or `lode/tmp/`.
 
 ### Rules
 - Do not edit an Accepted ADR. Exceptions: a technology version bump
