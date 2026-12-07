@@ -22,18 +22,16 @@ The LodeStack tools are external tools: binaries invoked from
 the shell via PATH. A tool inventory listing (any manifest of
 sanctioned runtime tools) is never the gate, and inventory
 absence never means the tool is unavailable - check PATH, not
-the inventory. Prefer the tool over the manual path whenever it
+the inventory. Strongly prefer the tool over the manual path whenever it
 exists in this environment:
 
-- **tree-sitter-edit** (`tse`) - AST-based surgical edits; the
-  primary EDIT mechanism of lodestack-edit. Query syntax and recipes
-  live in the binary itself: `tree-sitter-edit recipes` (markdown
-  cookbook) or `tree-sitter-edit man` (roff page, RECIPES section).
-- **lodectl** - scaffolds the `lode/` structure, runs the check
-  suite (including mermaid presence and syntax validation), and
-  reports the open backlog (`lodectl backlog`). Usage:
-  `lodectl help`, `lodectl <command> --help`, or `lodectl man`
-  (search it: `lodectl man | grep <topic>`).
+- **lodectl** - the only LodeStack tool this template mandates.
+  Scaffolds the `lode/` structure, runs the check suite (including
+  mermaid presence and syntax validation), and reports the open
+  backlog (`lodectl backlog`). Usage: `lodectl help`,
+  `lodectl <command> --help`, or `lodectl man` (search it:
+  `lodectl man | grep <topic>`). Install: `go install
+  gitlab.com/r3xxar/lodectl@latest`.
 
 In a repo with `lode/`, run `lodectl check` and deal with every
 finding before the gated work ends: fixed, refuted on record, or a
