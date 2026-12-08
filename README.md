@@ -42,8 +42,7 @@ One skill per folder under `.agents/skills/`:
 
 The v1 skills (code-edit, code-standards, test-standards,
 lode-programming) moved to [retired/](retired/README.md) on
-2026-11-20, superseded by the v2 contracts. Content is kept v
-erbatim
+2026-11-20, superseded by the v2 contracts. Content is kept verbatim
 for history.
 
 ## Conventions
