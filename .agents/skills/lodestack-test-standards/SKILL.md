@@ -6,7 +6,7 @@ metadata:
   version: "1.0.2"
   author: "Damian Zaręba"
   tags: "lodestack, test-standards, executable-specification, safety-critical, amdd"
-  constitution: "3c5af7093a7cf4f8e19a20013d0eadc550b08f3d"
+  constitution: "7591fdfedbc880f7e13f6850e842240cc9c4c602"
 ---
 
 # Skill: lodestack-test-standards
