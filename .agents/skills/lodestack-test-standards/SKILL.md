@@ -6,7 +6,7 @@ metadata:
   version: "1.0.2"
   author: "Damian Zaręba"
   tags: "lodestack, test-standards, executable-specification, safety-critical, amdd"
-  constitution: "7591fdfedbc880f7e13f6850e842240cc9c4c602"
+  constitution: "d2ca5448536895434f42e9e2b7b7b97dacd707cf"
 ---
 
 # Skill: lodestack-test-standards
@@ -33,12 +33,10 @@ VERIFY's TEST box; **lodestack-code-standards** owns the rules that
   application point - bounded-loop breach, assertion on bad input.
   No shotgun parametrization that hides which rule failed.
 - **Tests change with the code they specify.** Same Edit cycle, same
-  commit - a specification update is part of the change, not
- a
+  commit - a specification update is part of the change, not a
   follow-up task.
 
-##
- Levels
+## Levels
 
 - **System/integration level by default.** Tests exercise the
   contract across real boundaries - the code plus its actual
@@ -79,9 +77,7 @@ failure do to everything else? Cover the categories that fit:
 - **External impact** - what a failure writes, sends or leaves
   behind outside the component
 
-A test suite t
-hat only proves the happy
- path proves the code ran
+A test suite that only proves the happy path proves the code ran
 once, not that it holds.
 
 ## Sources

@@ -50,8 +50,7 @@ fallback, naming the trigger in the report.
 
 - Follow loaded skills strictly.
 - Commits are authored by the developer's git identity; the agent
-  never overrides author or commit
-ter. Agent assistance is recorded
+  never overrides author or committer. Agent assistance is recorded
   only in the identity trailers:
   `Assisted-By: [agent name] <email>` (examples:
   `Assisted-By: Mistral Vibe <vibe@mistral.ai>`,
