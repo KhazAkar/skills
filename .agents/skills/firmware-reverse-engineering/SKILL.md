@@ -6,7 +6,7 @@ metadata:
   version: "1.9.2"
   author: "Damian Zaręba"
   tags: "firmware, reverse-engineering, embedded, hardware, documentation, lode"
-  constitution: "3c5af7093a7cf4f8e19a20013d0eadc550b08f3d"
+  constitution: "7591fdfedbc880f7e13f6850e842240cc9c4c602"
 ---
 
 # Skill: firmware-reverse-engineering
