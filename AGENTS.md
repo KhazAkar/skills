@@ -74,6 +74,12 @@ ter. Agent assistance is recorded
 - Git: read-only commands are free (log, diff, show, search). Side
   effects - commits, pushes, and any authored message - need the
   developer's explicit approval per action.
+- Branch names follow `<agent>/<id>-<slug>`: the canonical agent
+  prefix (agent name, like `vibe`/`devin`); humans use their own handle), a unique id
+  (the tracked work item iid, otherwise the creating session's epoch
+  id), and a short lowercase-hyphenated slug. The commit title carries conventional type.
+  No suffixes like `-rebased` or `-v2` variants: update the same branch
+  and let the merge request follow.
 - Adjacent problems found mid-work go to BACKLOG.md, never into the
   current diff.
 
@@ -107,8 +113,7 @@ Since this is the r3xxar/skills repository, few extra rules apply:
   a file: SKILL.md `version:` (semver), metadata.json
   `version`/`latestVersion`/`updatedAt`, README.md
   `## Version`. The 2026-11-03 1.3.0 bump skipped two and created
-  ledger dr
-ift.
+  ledger drift.
 - Land every skill release through `scripts/registry_sync.py`:
   the push assigns the integer revision; mirror it back into the
   ledgers. The ledger never runs ahead of the registry.
