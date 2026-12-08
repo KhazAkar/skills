@@ -6,7 +6,7 @@ metadata:
   version: "1.3.2"
   author: "Damian Zaręba"
   tags: "firmware, embedded, c, cpp, rust, hardware, documentation, lode"
-  constitution: "d2ca5448536895434f42e9e2b7b7b97dacd707cf"
+  constitution: "d8161e269324ed83e85c31542cdbdba1133fb8db"
 ---
 
 # Skill: firmware-development
