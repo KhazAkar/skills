@@ -74,6 +74,13 @@ ter. Agent assistance is recorded
 - Git: read-only commands are free (log, diff, show, search). Side
   effects - commits, pushes, and any authored message - need the
   developer's explicit approval per action.
+- Branch names follow `<agent>/<id>-<slug>`: the canonical agent
+  prefix (`vibe`, `devin`; humans use their own handle), a unique id
+  (the tracked work item iid, otherwise the creating session's epoch
+  id), and a short lowercase-hyphenated slug. No type prefix (the
+  commit title carries the conventional type) and no `-rebased` or
+  `-v2` variants: update the same branch and let the merge request
+  follow.
 - Adjacent problems found mid-work go to BACKLOG.md, never into the
   current diff.
 

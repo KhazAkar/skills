@@ -311,6 +311,7 @@ Examples of the commit Assisted-By trailer: "Assisted-By: Name-Of-Agent <email@o
 The agent explains until the developer understands - "make it work" alone is not done; the developer's comprehension is a crucial part of acceptance
 
 Git is a side-effect boundary: read-only commands are free; commits, pushes, PRs, issues and any authored message need per-action approval from the developer
+Branch names follow `<agent>/<id>-<slug>`: canonical agent prefix (vibe, devin; humans use their own handle), unique id (tracked work item iid, otherwise the creating session's epoch id), short lowercase-hyphenated slug; no type prefix and no -rebased/-v2 variants - update the same branch and let the merge request follow
 
 Commits keep the developer's git identity; never Co-Authored-By; agent assistance lives only in the Assisted-By trailer followed by exactly one Model trailer: "Model: <model id>[;<model id>...]" - one lowercase-hyphenated id per contributing model, sorted and deduplicated within the group, copied verbatim from the harness source of truth (Vibe CLI: the model alias in ~/.vibe/config.toml; Devin: session config or harness log), never self-reported or inferred; when no harness source is readable the literal member "unknown" is used and the trailer is never omitted
 

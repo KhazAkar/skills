@@ -82,6 +82,13 @@ developer gates the dispositions at review.
   default branch only on the developer's explicit override. Every
   merge states at least one verdict on a reviewer finding, even
   when the verdict is agreement.
+- Branch names follow `<agent>/<id>-<slug>`: the canonical agent
+  prefix (`vibe`, `devin`; humans use their own handle), a unique id
+  (the tracked work item iid, otherwise the creating session's epoch
+  id), and a short lowercase-hyphenated slug. No type prefix (the
+  commit title carries the conventional type) and no `-rebased` or
+  `-v2` variants: update the same branch and let the merge request
+  follow.
 
 ## Gates
 
