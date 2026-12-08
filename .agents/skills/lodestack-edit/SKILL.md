@@ -6,7 +6,7 @@ metadata:
   version: "1.2.0"
   author: "Damian Zaręba"
   tags: "lodestack, edit, code-review, edit-discipline, ast-editing"
-  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
+  constitution: "6ceb348516036b1c89f57f02fc8657d708176762"
 ---
 
 # Skill: lodestack-edit
