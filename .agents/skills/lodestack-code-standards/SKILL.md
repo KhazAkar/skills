@@ -6,7 +6,7 @@ metadata:
   version: "1.0.4"
   author: "Damian Zaręba"
   tags: "lodestack, code-standards, misra, tigerstyle, safety-critical"
-  constitution: "aa74f4f3653740ae5332f805cf5457b59a6f120e"
+  constitution: "6ceb348516036b1c89f57f02fc8657d708176762"
 ---
 
 # Skill: lodestack-code-standards

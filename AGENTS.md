@@ -52,10 +52,19 @@ fallback, naming the trigger in the report.
 - Commits are authored by the developer's git identity; the agent
   never overrides author or commit
 ter. Agent assistance is recorded
-  only in the trailer:
-  `Assisted-By: [agent name] <email>` (example:
-  `Assisted-By: Mistral Vibe <vibe@mistral.ai>`)
-  Never Co-Authored-By.
+  only in the identity trailers:
+  `Assisted-By: [agent name] <email>` (examples:
+  `Assisted-By: Mistral Vibe <vibe@mistral.ai>`,
+  `Assisted-By: Devin <devin@cognition.ai>`)
+  followed by exactly one `Model:` trailer. Never Co-Authored-By.
+- `Model: <model id>[;<model id>...]` - one lowercase-hyphenated id
+  per contributing model, sorted and deduplicated within the group.
+  The value is copied verbatim from the harness source of truth
+  (Vibe CLI: the model alias in ~/.vibe/config.toml; Devin: the
+  session config or harness log); never self-reported, never
+  inferred, and aliases are never resolved to guessed canonical ids.
+  If no harness source is readable, use the literal member
+  `unknown`. The trailer is never omitted.
 - Commit titles follow conventional-commit style:
   `type(scope): summary` with types `feat`, `fix`, `docs`,
   `chore`, `refactor`, `test`; the body carries the why and the

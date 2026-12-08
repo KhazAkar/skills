@@ -48,17 +48,28 @@ developer gates the dispositions at review.
   `## Model` section directly before the Specification.
 - Commits are authored by the developer's git identity; the agent
   never overrides author or committer. Agent assistance is recorded
-  only in the trailer below.
-- Commits end with exactly one trailer stating the agent's official
-  identity and a real contact address of the agent or its vendor:
-  `Assisted-By: [agent name] <email>` (example:
-  `Assisted-By: Mistral Vibe <vibe@mistral.ai>`)
+  only in the identity trailers below.
+- Commits end with an `Assisted-By` trailer stating the agent's
+  official identity and a real contact address of the agent or its
+  vendor: `Assisted-By: [agent name] <email>` (examples:
+  `Assisted-By: Mistral Vibe <vibe@mistral.ai>`,
+  `Assisted-By: Devin <devin@cognition.ai>`)
   Never Co-Authored-By.
+- The `Assisted-By` trailer is followed by exactly one `Model:`
+  trailer: `Model: <model id>[;<model id>...]`, one
+  lowercase-hyphenated id per contributing model, sorted and
+  deduplicated within the group. The value is copied verbatim from
+  the harness source of truth (Vibe CLI: the model alias in
+  ~/.vibe/config.toml; Devin: the session config or harness log);
+  never self-reported, never inferred, and aliases are never
+  resolved to guessed canonical ids. If no harness source is
+  readable, use the literal member `unknown`. The trailer is never
+  omitted.
 - Every agent-authored merge request note (review, comment,
   reply) opens with a visible agent label and ends with the same
-  `Assisted-By` trailer as commits. A note without the label and
-  trailer is human-authored by definition; the agent never posts
-  unmarked.
+  `Assisted-By` and `Model` trailers as commits. A note without the
+  label and trailers is human-authored by definition; the agent
+  never posts unmarked.
 - Commit titles follow conventional-commit style:
   `type(scope): summary` with types `feat`, `fix`, `docs`,
   `chore`, `refactor`, `test`; the body carries the why.
