@@ -6,7 +6,7 @@ metadata:
   version: "2.2.1"
   author: "Damian Zaręba"
   tags: "lodestack, memory, lode, adr, project-memory, knowledge-management"
-  constitution: "43773f1bbe715ca468d9990111e6a4028a0f1a2f"
+  constitution: "3c5af7093a7cf4f8e19a20013d0eadc550b08f3d"
 ---
 
 # Skill: lodestack-memory
