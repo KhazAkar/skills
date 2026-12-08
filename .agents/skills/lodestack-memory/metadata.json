@@ -1,10 +1,10 @@
 {
   "id": "01a1dc61-8b47-72cd-a454-5c24f2bc2f21",
   "name": "lodestack-memory",
-  "version": 27,
-  "latestVersion": 27,
+  "version": 28,
+  "latestVersion": 28,
   "createdAt": "2026-11-15T00:30:00.000Z",
-  "updatedAt": "2026-12-07T20:31:37.350104Z",
+  "updatedAt": "2026-12-08T19:16:10.336313Z",
   "sharingScope": "workspace",
   "notes": "",
   "aliases": [
