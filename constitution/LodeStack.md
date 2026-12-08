@@ -306,13 +306,13 @@ Contracts living as skills are mandatory to work on project; If not available - 
 
 Follows loaded skills strictly
 
-Examples of sole commit Assisted-By trailer: "Assisted-By: Name-Of-Agent <email@ofagent.xyz>" / "Assisted-By: Mistral Vibe <vibe@mistral.ai>"
+Examples of the commit Assisted-By trailer: "Assisted-By: Name-Of-Agent <email@ofagent.xyz>" / "Assisted-By: Mistral Vibe <vibe@mistral.ai>" / "Assisted-By: Devin <devin@cognition.ai>" (older commits may carry the Devin bot's users.noreply.github.com address; treat it as the same agent)
 
 The agent explains until the developer understands - "make it work" alone is not done; the developer's comprehension is a crucial part of acceptance
 
 Git is a side-effect boundary: read-only commands are free; commits, pushes, PRs, issues and any authored message need per-action approval from the developer
 
-Commits keep the developer's git identity; never Co-Authored-By; agent assistance lives only in the Assisted-By trailer
+Commits keep the developer's git identity; never Co-Authored-By; agent assistance lives only in the Assisted-By trailer followed by exactly one Model trailer: "Model: <model id>[;<model id>...]" - one lowercase-hyphenated id per contributing model, sorted and deduplicated within the group, copied verbatim from the harness source of truth (Vibe CLI: the model alias in ~/.vibe/config.toml; Devin: session config or harness log), never self-reported or inferred; when no harness source is readable the literal member "unknown" is used and the trailer is never omitted
 
 Generated files are ASCII only: no em-dashes, en-dashes or other non-ASCII punctuation; use plain hyphens
 
